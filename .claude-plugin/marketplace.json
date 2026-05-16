@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "scoutius-design-marketplace",
+  "description": "Local marketplace hosting the scoutius-design plugin — a Brand-Book-aware fork of Anthropic's design plugin, tuned to Scoutius/Researchius identity (Urbanist, 4-color palette, lime accent reservation rule, calm-tech voice).",
+  "owner": {
+    "name": "Vladosik",
+    "email": "dep-growth@tools.l-a-b-a.com"
+  },
+  "plugins": [
+    {
+      "name": "scoutius-design",
+      "description": "Brand-Book-aware design skills for Scoutius ATS and Researchius. Personalized fork of Anthropic's design plugin: design critique, UX copy, design-system audit, and developer handoff — each enforcing Scoutius Brand Book v1.0 (calm tech, monochrome + lime, Urbanist, 60-30-10-1 accent rule, Direct/Calm/Precise/Friendly voice). Use alongside or instead of stock design plugin.",
+      "author": {
+        "name": "Vladosik",
+        "email": "dep-growth@tools.l-a-b-a.com"
+      },
+      "source": "./plugins/scoutius-design",
+      "category": "design",
+      "homepage": ""
+    }
+  ]
+}
