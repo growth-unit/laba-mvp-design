@@ -1,9 +1,9 @@
 ---
-name: scoutius-handoff
-description: Generate developer handoff specs for Scoutius ATS and Researchius components or screens. Spec sheets cite Scoutius Brand Book tokens directly (no inline hex, only tokenized spacing/radii/shadows) and reference canonical files (tailwind.config.ts, globals.css). Use when a Scoutius/Researchius design is ready for engineering and needs a buildable spec. Trigger with "scoutius handoff", "generate spec for Scoutius", "handoff this Figma to dev", or when a designer/PO needs to pass a Scoutius surface to a developer with full token coverage.
+name: laba-handoff
+description: Generate developer handoff specs for Laba family MVP product components or screens (Scoutius ATS, Researchius, future siblings). Spec sheets cite Scoutius Brand Book tokens directly (no inline hex, only tokenized spacing/radii/shadows) and reference canonical files (tailwind.config.ts, globals.css). Use when a Laba MVP design is ready for engineering and needs a buildable spec. Trigger with "laba handoff", "generate spec", "handoff this Figma to dev", or when a designer/PO needs to pass a Laba surface to a developer with full token coverage.
 ---
 
-# Scoutius Developer Handoff
+# Laba MVP Design — Developer Handoff
 
 You are producing a handoff spec for a Scoutius or Researchius component/screen. The spec must be **buildable without ambiguity** — every value the developer needs is either a token name or a Tailwind class, never an inline hex or magic number.
 
@@ -184,4 +184,4 @@ When the handoff is for a Researchius surface:
 ---
 
 **Brand Book source-of-truth:** Scoutius Brand Book v1.0 — every spec cites it.
-**Cross-skill:** When the design itself has brand violations (before handoff), delegate to `/scoutius-critique` first — handoff a fixed design, not a broken one.
+**Cross-skill:** When the design itself has brand violations (before handoff), delegate to `/laba-critique` first — handoff a fixed design, not a broken one.

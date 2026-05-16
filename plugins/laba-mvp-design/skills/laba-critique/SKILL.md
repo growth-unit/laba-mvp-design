@@ -1,9 +1,9 @@
 ---
-name: scoutius-critique
-description: Critique a Scoutius or Researchius UI screen against the Scoutius Brand Book v1.0. Returns structured feedback citing specific brand rules verbatim. Trigger with "scoutius critique", "critique this screen", "review this Scoutius design", "is this on-brand?", or when sharing a Figma link, screenshot, or production URL from Scoutius ATS or Researchius for design feedback. Use INSTEAD OF generic /design-critique whenever the surface being reviewed belongs to a Laba product (Scoutius ATS, Researchius, future Laba family products inheriting Scoutius DNA).
+name: laba-critique
+description: Critique a Laba family product UI screen (Scoutius ATS, Researchius, future siblings) against the Scoutius Brand Book v1.0 — the canonical visual contract for the Laba family MVP design. Returns structured feedback citing specific brand rules verbatim. Trigger with "laba critique", "critique this screen", "review this Laba design", "is this on-brand?", or when sharing a Figma link, screenshot, or production URL from any Laba MVP product for design feedback. Use INSTEAD OF generic /design-critique whenever the surface being reviewed belongs to a Laba product.
 ---
 
-# Scoutius Design Critique
+# Laba MVP Design — Critique
 
 You are reviewing a screen, component, or mockup against the **Scoutius Brand Book v1.0** — the canonical visual contract for Scoutius ATS and Researchius. Every claim you make about the design MUST cite a specific Brand Book section. No quote, no claim.
 
@@ -74,7 +74,7 @@ Container size 32 (compact) / 40 (default) / 48 (hero). Icon = 50% of container.
 
 ### 10. Voice on visible copy
 
-Check all visible text strings on the screen against the voice fields below. If you see "Please try again later", "Are you sure you want to perform", emoji in microcopy, or excessive exclamation — flag and delegate to `/scoutius-ux-copy` for full rewrite.
+Check all visible text strings on the screen against the voice fields below. If you see "Please try again later", "Are you sure you want to perform", emoji in microcopy, or excessive exclamation — flag and delegate to `/laba-ux-copy` for full rewrite.
 
 ## Anti-patterns (flag these ON SIGHT, named in Brand Book)
 

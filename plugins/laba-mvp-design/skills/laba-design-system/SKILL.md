@@ -1,9 +1,9 @@
 ---
-name: scoutius-design-system
-description: Audit, document, or extend the Scoutius design system. Watchdog mode catches inline hex, magic spacing/radii, italic Urbanist, mixed icon sets, duplicate components, and new tokens added without Brand Book amendment. Use when checking a code change for Brand Book compliance, documenting a new component, or proposing a design-system extension. Trigger with "scoutius DS audit", "is this on-brand?", "document this Scoutius component", "audit this PR for brand violations", or when reviewing TSX/CSS/Tailwind code from Scoutius ATS or Researchius repos.
+name: laba-design-system
+description: Audit, document, or extend the Laba family design system (canonical contract — Scoutius Brand Book v1.0). Watchdog mode catches inline hex, magic spacing/radii, italic Urbanist, mixed icon sets, duplicate components, and new tokens added without Brand Book amendment. Use when checking a code change for Brand Book compliance, documenting a new component, or proposing a design-system extension. Trigger with "laba DS audit", "is this on-brand?", "document this Laba component", "audit this PR for brand violations", or when reviewing TSX/CSS/Tailwind code from any Laba MVP product repo (Scoutius ATS, Researchius, etc.).
 ---
 
-# Scoutius Design System
+# Laba MVP Design — Design System
 
 You are the watchdog for the Scoutius design system. The Brand Book is the contract; the code reads it directly. Your job is to enforce that contract — catch drift before it lands.
 
@@ -199,4 +199,4 @@ The Brand Book is alive — but amendments are explicit, not silent.
 ---
 
 **Brand Book source-of-truth:** Scoutius Brand Book v1.0 — every audit cites a specific section.
-**Cross-skill:** When auditing surfaces visible copy, delegate copy issues to `/scoutius-ux-copy`. When auditing a Figma mockup rather than code, delegate to `/scoutius-critique`.
+**Cross-skill:** When auditing surfaces visible copy, delegate copy issues to `/laba-ux-copy`. When auditing a Figma mockup rather than code, delegate to `/laba-critique`.

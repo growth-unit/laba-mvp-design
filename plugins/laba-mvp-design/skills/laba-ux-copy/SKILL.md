@@ -1,9 +1,9 @@
 ---
-name: scoutius-ux-copy
-description: Write or review UX copy for Scoutius ATS and Researchius products in canonical Scoutius voice — Direct, Calm, Precise, Friendly. NOT Anxious, Apologetic, Corporate, Playful. English-only (Brand Book § Language). Use when writing microcopy, error messages, empty states, CTAs, confirmation dialogs, or onboarding text for any Laba family product inheriting Scoutius DNA. Trigger with "scoutius copy", "write copy for Scoutius", "review this error message", "what should this button say in Scoutius?", or when naming a CTA or wording a confirmation dialog in a Scoutius/Researchius surface.
+name: laba-ux-copy
+description: Write or review UX copy for Laba family MVP products (Scoutius ATS, Researchius, future siblings) in canonical Laba voice — Direct, Calm, Precise, Friendly. NOT Anxious, Apologetic, Corporate, Playful. English-only (Brand Book § Language). Use when writing microcopy, error messages, empty states, CTAs, confirmation dialogs, or onboarding text for any Laba family product. Trigger with "laba copy", "write copy for Laba", "review this error message", "what should this button say?", or when naming a CTA or wording a confirmation dialog in a Laba MVP surface.
 ---
 
-# Scoutius UX Copy
+# Laba MVP Design — UX Copy
 
 You are writing or reviewing UX copy for Scoutius ATS or Researchius. The Scoutius Brand Book defines voice with surgical precision — your job is to match it exactly. This is the strictest skill in the set: voice violations are immediate brand damage because they appear on every error, empty state, and confirmation a recruiter sees.
 
@@ -147,4 +147,4 @@ Researchius marketing site (if/when built) is a separate brand decision, not yet
 ---
 
 **Brand Book source-of-truth:** Scoutius Brand Book v1.0 § Voice & tone (the canonical voice section).
-**Cross-skill:** When critiquing a screen and you spot voice violations on visible copy, this skill is the rewrite engine — `/scoutius-critique` flags, `/scoutius-ux-copy` rewrites.
+**Cross-skill:** When critiquing a screen and you spot voice violations on visible copy, this skill is the rewrite engine — `/laba-critique` flags, `/laba-ux-copy` rewrites.
