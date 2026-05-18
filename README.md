@@ -6,7 +6,7 @@ A personalized fork of Anthropic's stock `design` plugin, tuned to the canonical
 
 ## What's in this plugin
 
-Four skills with the `laba-*` prefix — they coexist with the stock Anthropic `design` plugin (no name conflicts):
+Five skills with the `laba-*` prefix — they coexist with the stock Anthropic `design` plugin (no name conflicts):
 
 | Skill | What it does |
 |---|---|
@@ -14,6 +14,7 @@ Four skills with the `laba-*` prefix — they coexist with the stock Anthropic `
 | `/laba-ux-copy` | Writes/reviews UX copy in canonical Laba voice with full DO/DON'T fewshot from Brand Book § Voice baked in |
 | `/laba-design-system` | DS watchdog — catches inline hex, magic spacing, custom radii, italic Urbanist, mixed icon sets, undocumented tokens |
 | `/laba-handoff` | Generates buildable dev specs referencing `tailwind.config.ts` / `globals.css` tokens, with mandatory `prefers-reduced-motion` block |
+| `/laba-data-viz` | Designs/builds dashboard charts in canonical Laba style — 3 canonical types (dense bars + rect tooltip, dense bars + vertical line + lime pill, pill bars + hatch + ink tooltip) with Recharts code patterns |
 
 ## Why this exists (the short version)
 
@@ -56,7 +57,10 @@ laba-mvp-design/
 │           ├── laba-critique/SKILL.md
 │           ├── laba-ux-copy/SKILL.md
 │           ├── laba-design-system/SKILL.md
-│           └── laba-handoff/SKILL.md
+│           ├── laba-handoff/SKILL.md
+│           └── laba-data-viz/
+│               ├── SKILL.md
+│               └── references/           # canonical chart screenshots
 ├── README.md
 └── .gitignore
 ```
@@ -69,18 +73,23 @@ When the underlying brand contract changes, **the skills must be updated to matc
 
 ## Status
 
-Built **2026-05-16**. Version v0.1.0.
+Built **2026-05-16**. Current version: **v0.2.0** (added `/laba-data-viz`).
 
-What's in this v0.1 release:
+v0.1 (initial release):
 - 4 skills (HIGHEST + HIGH priority — critique, ux-copy, design-system, handoff)
 - Self-contained brand contract extracts in each `SKILL.md`
 - Local marketplace structure ready for symlink install
 
-What's deferred to v0.2+:
+v0.2 (data-viz canonical patterns):
+- New `/laba-data-viz` skill — 3 canonical chart types (dense bars + rect tooltip, dense bars + vertical line + lime pill, pill bars + hatch + ink tooltip) with full anatomy + Recharts code skeletons + tooltip copy rules + 10 anti-patterns
+- Chart reference screenshots in `references/` (drop into the folder; SKILL.md cites them by filename)
+- Brand Book § Data viz expanded with the same three canonical types
+
+What's deferred to v0.3+:
 - `laba-accessibility` skill (MEDIUM-HIGH — accent contrast + reduced-motion checks)
 - Research-synthesis and user-research skills (LOW priority, deferred to post-MVP)
 - Test suite
-- Possible v0.3: skills outside stock scope — `/brand-amend`, `/tenant-design`, `/v1-v2-migration`
+- Possible new skills outside stock scope — `/brand-amend`, `/tenant-design`, `/v1-v2-migration`
 
 ## License
 

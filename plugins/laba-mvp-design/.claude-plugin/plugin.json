@@ -1,7 +1,7 @@
 {
   "name": "laba-mvp-design",
-  "description": "Laba MVP Design — brand-aware design skills for Laba family MVP products (Scoutius ATS, Researchius, and future siblings). Calm-tech identity, Urbanist typography, monochrome + accent palette, strict 60-30-10-1 accent rule, English-only voice (Direct · Calm · Precise · Friendly).",
-  "version": "0.1.0",
+  "description": "Laba MVP Design — brand-aware design skills for Laba family MVP products (Scoutius ATS, Researchius, and future siblings). Calm-tech identity, Urbanist typography, monochrome + accent palette, strict 60-30-10-1 accent rule, English-only voice (Direct · Calm · Precise · Friendly), three canonical chart types (dense bars + rect tooltip, dense bars + vertical line + lime pill, pill bars + hatch + ink tooltip).",
+  "version": "0.2.0",
   "author": {
     "name": "growth-unit",
     "email": "dep-growth@tools.l-a-b-a.com"

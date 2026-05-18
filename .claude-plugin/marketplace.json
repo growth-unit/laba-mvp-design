@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "laba-mvp-design",
-      "description": "Laba MVP Design — brand-aware design skills (critique, UX copy, design-system audit, dev handoff) for Laba family MVP products. Each skill enforces the product brand contract verbatim (visual identity, voice & tone, accent rules, token discipline). Use alongside or instead of stock design plugin.",
+      "description": "Laba MVP Design — brand-aware design skills (critique, UX copy, design-system audit, dev handoff, data viz) for Laba family MVP products. Each skill enforces the product brand contract verbatim (visual identity, voice & tone, accent rules, token discipline, canonical chart patterns). Use alongside or instead of stock design plugin.",
       "author": {
         "name": "growth-unit",
         "email": "dep-growth@tools.l-a-b-a.com"
