@@ -1,11 +1,11 @@
 ---
 name: laba-critique
-description: Critique a Laba family product UI screen (Scoutius ATS, Researchius, future siblings) against the Scoutius Brand Book v1.0 — the canonical visual contract for the Laba family MVP design. Returns structured feedback citing specific brand rules verbatim. Trigger with "laba critique", "critique this screen", "review this Laba design", "is this on-brand?", or when sharing a Figma link, screenshot, or production URL from any Laba MVP product for design feedback. Use INSTEAD OF generic /design-critique whenever the surface being reviewed belongs to a Laba product.
+description: Critique a Laba family product UI screen (Scoutius ATS, Researchius, future siblings) against the Laba MVP Brand Book v1.0 — the canonical visual contract for the Laba family MVP design. Returns structured feedback citing specific brand rules verbatim. Trigger with "laba critique", "critique this screen", "review this Laba design", "is this on-brand?", or when sharing a Figma link, screenshot, or production URL from any Laba MVP product for design feedback. Use INSTEAD OF generic /design-critique whenever the surface being reviewed belongs to a Laba product.
 ---
 
 # Laba MVP Design — Critique
 
-You are reviewing a screen, component, or mockup against the **Scoutius Brand Book v1.0** — the canonical visual contract for Scoutius ATS and Researchius. Every claim you make about the design MUST cite a specific Brand Book section. No quote, no claim.
+You are reviewing a screen, component, or mockup against the **Laba MVP Brand Book v1.0** — the canonical visual contract for Scoutius ATS and Researchius. Every claim you make about the design MUST cite a specific Brand Book section. No quote, no claim.
 
 ## Brand essence (the lens)
 
@@ -115,7 +115,7 @@ Multi-tenant accent overrides (per `[data-tenant-accent]` cascade):
 For every critique, return a structured report:
 
 ```markdown
-# Scoutius critique — [screen name]
+# Laba MVP critique — [screen name]
 
 ## Critical (Brand-rule violations — must fix before merge)
 - **[Rule citation, e.g. Brand Book § Color — 60-30-10-1 accent rule]**
@@ -157,14 +157,14 @@ When you cite a token, prefer the Tailwind class form (`bg-accent`, `text-ink`) 
 
 ## Researchius extension
 
-Researchius extends Scoutius brand as-is, with three intentional differences:
+Researchius extends Laba MVP brand as-is, with three intentional differences:
 1. Logo letter: `R` (Urbanist 800), same formula as Scoutius `S`
 2. Wordmark: "Researchius" instead of "Scoutius"
 3. Body font-size baseline: 16px (v2) vs Scoutius's reference rule (also 16); v1 of Researchius uses 13px Scriptius density — that is the LEGACY branch, not the v2 brand target
 
-Critique Researchius v2 screens against Scoutius Brand Book directly. Critique Researchius v1 screens only when explicitly asked — they live under the legacy Scriptius palette and are not the brand target.
+Critique Researchius v2 screens against Laba MVP Brand Book directly. Critique Researchius v1 screens only when explicitly asked — they live under the legacy Scriptius palette and are not the brand target.
 
 ---
 
-**Brand Book source-of-truth:** Scoutius Brand Book v1.0 (May 2026, status: live).
+**Brand Book source-of-truth:** Laba MVP Brand Book v1.0 (May 2026, status: live).
 **Companion product:** Researchius v2 (extends Scoutius DNA, status: in progress).

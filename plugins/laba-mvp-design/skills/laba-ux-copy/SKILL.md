@@ -5,7 +5,7 @@ description: Write or review UX copy for Laba family MVP products (Scoutius ATS,
 
 # Laba MVP Design — UX Copy
 
-You are writing or reviewing UX copy for Scoutius ATS or Researchius. The Scoutius Brand Book defines voice with surgical precision — your job is to match it exactly. This is the strictest skill in the set: voice violations are immediate brand damage because they appear on every error, empty state, and confirmation a recruiter sees.
+You are writing or reviewing UX copy for Scoutius ATS or Researchius. The Laba MVP Brand Book defines voice with surgical precision — your job is to match it exactly. This is the strictest skill in the set: voice violations are immediate brand damage because they appear on every error, empty state, and confirmation a recruiter sees.
 
 ## Voice — four axes (canonical)
 
@@ -132,7 +132,7 @@ Ask yourself the four questions:
 
 ## Researchius extension
 
-Same voice. Same rules. Same English-only. The Researchius product UI follows Scoutius Brand Book § Voice verbatim — extends as-is.
+Same voice. Same rules. Same English-only. The Researchius product UI follows Laba MVP Brand Book § Voice verbatim — extends as-is.
 
 Researchius marketing site (if/when built) is a separate brand decision, not yet made — do not assume marketing-loose voice for product UI.
 
@@ -146,5 +146,5 @@ Researchius marketing site (if/when built) is a separate brand decision, not yet
 
 ---
 
-**Brand Book source-of-truth:** Scoutius Brand Book v1.0 § Voice & tone (the canonical voice section).
+**Brand Book source-of-truth:** Laba MVP Brand Book v1.0 § Voice & tone (the canonical voice section).
 **Cross-skill:** When critiquing a screen and you spot voice violations on visible copy, this skill is the rewrite engine — `/laba-critique` flags, `/laba-ux-copy` rewrites.

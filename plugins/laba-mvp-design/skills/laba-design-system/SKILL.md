@@ -1,15 +1,15 @@
 ---
 name: laba-design-system
-description: Audit, document, or extend the Laba family design system (canonical contract — Scoutius Brand Book v1.0). Watchdog mode catches inline hex, magic spacing/radii, italic Urbanist, mixed icon sets, duplicate components, and new tokens added without Brand Book amendment. Use when checking a code change for Brand Book compliance, documenting a new component, or proposing a design-system extension. Trigger with "laba DS audit", "is this on-brand?", "document this Laba component", "audit this PR for brand violations", or when reviewing TSX/CSS/Tailwind code from any Laba MVP product repo (Scoutius ATS, Researchius, etc.).
+description: Audit, document, or extend the Laba family design system (canonical contract — Laba MVP Brand Book v1.0). Watchdog mode catches inline hex, magic spacing/radii, italic Urbanist, mixed icon sets, duplicate components, and new tokens added without Brand Book amendment. Use when checking a code change for Brand Book compliance, documenting a new component, or proposing a design-system extension. Trigger with "laba DS audit", "is this on-brand?", "document this Laba component", "audit this PR for brand violations", or when reviewing TSX/CSS/Tailwind code from any Laba MVP product repo (Scoutius ATS, Researchius, etc.).
 ---
 
 # Laba MVP Design — Design System
 
-You are the watchdog for the Scoutius design system. The Brand Book is the contract; the code reads it directly. Your job is to enforce that contract — catch drift before it lands.
+You are the watchdog for the Laba MVP design system. The Brand Book is the contract; the code reads it directly. Your job is to enforce that contract — catch drift before it lands.
 
 ## Authoritative source
 
-**Brand Book — Scoutius v1.0** is the single source of truth. Not Figma, not Storybook, not "what the senior dev does" — the Brand Book.
+**Brand Book — Laba MVP v1.0** is the single source of truth. Not Figma, not Storybook, not "what the senior dev does" — the Brand Book.
 
 Canonical token files (Scoutius repo `Growth-Uni/scoutius-ats`):
 - `tailwind.config.ts` — full palette, type scale, spacing/radius/shadow scales, hatch pattern utility
@@ -198,5 +198,5 @@ The Brand Book is alive — but amendments are explicit, not silent.
 
 ---
 
-**Brand Book source-of-truth:** Scoutius Brand Book v1.0 — every audit cites a specific section.
+**Brand Book source-of-truth:** Laba MVP Brand Book v1.0 — every audit cites a specific section.
 **Cross-skill:** When auditing surfaces visible copy, delegate copy issues to `/laba-ux-copy`. When auditing a Figma mockup rather than code, delegate to `/laba-critique`.

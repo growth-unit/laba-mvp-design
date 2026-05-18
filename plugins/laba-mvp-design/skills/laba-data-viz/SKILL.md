@@ -382,7 +382,7 @@ Rationale: [why this type fits the data]
 
 ---
 
-**Brand Book source-of-truth:** Scoutius Brand Book v1.0 § Data viz (4 canonical rules) + § Color (60-30-10-1 + lime reservation + canonical palette emblem).
+**Brand Book source-of-truth:** Laba MVP Brand Book v1.0 § Data viz (4 canonical rules) + § Color (60-30-10-1 + lime reservation + canonical palette emblem).
 **Canonical visual references:**
 - `references/chart-01-application-status.png` — Type 1 (dense bars + rect tooltip)
 - `references/chart-02-candidates-online.png` — Type 2 (dense bars + vertical line + lime pill)
