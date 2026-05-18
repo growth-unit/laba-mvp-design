@@ -92,6 +92,40 @@ These are the three patterns canonically adopted for the Laba family. Every char
 
 **Canonical example:** `references/chart-03-response-rate.png` — Response Rate.
 
+### Type 4 — Donut / arc chart (compositional, four-arc emblem heritage)
+
+**When to use:** part-of-whole composition (status breakdown, channel mix, time allocation per category, sentiment distribution). Specifically when the categories number **3-5** and the visual goal is "minimalist breakdown" rather than dense data.
+
+**Heritage:** this chart type inherits its visual language directly from the **canonical palette emblem** (`references/chart-05-palette-emblem.png`) — the brand identity reference. That image is the source from which the four core colors derived, and any donut/arc chart in our products must read as "the same family" as that emblem.
+
+**Anatomy:**
+- Container: white card, `2xl` radius (24px), generous padding 28-32px
+- Header: same as Types 1-3 (H2 title + Small muted subtitle, icon-buttons top-right)
+- Chart geometry:
+  - **Outer donut ring** with a hollow center (donut, not pie — center is empty for content)
+  - Ring thickness: ~10-15% of the total diameter
+  - **Sectors** separated by **small gaps** (tick-mark / hatch motif at miniature scale — 1px wide vertical strokes filling the gap, ink color, matching the palette emblem's separators)
+  - Sector colors follow the strict hierarchy:
+    - **One sector — accent (lime `var(--accent)`)** — the highlighted category (the "look here" moment, just like the lime bar in Types 1-3)
+    - **All other sectors — neutral scale** (`neutral-300` / `neutral-200` / `neutral-100`) at decreasing visual weight, in the order they should be deprioritized
+    - **The largest neutral sector — ink `var(--ink)`** when emphasizing "primary share" (e.g. "main channel = 60%"); but the lime sector remains the accent moment regardless
+- **Center label** (the hollow):
+  - Primary number: Display (40/700 ink) — total or headline figure
+  - Secondary line: Small (14/400 `neutral-500`) — what the number means (e.g. "Total Applications")
+  - Optional inline lime pill below for delta (e.g. "+8 this week")
+- **External labels** (the four pill-style labels in the canonical emblem):
+  - One pill per significant sector, anchored on the outside of the ring at the sector's midpoint
+  - Pill: `rounded-full`, white bg, `neutral-300` 1px border, ink text 13/500
+  - Small triangle marker (▲ ▼ ◄ ►) pointing from the pill toward the sector — matches the emblem's marker style
+  - Content: short category label (e.g. "Email") + value or hex code if it's a palette display
+  - **Label budget**: at most 4 external pills. If categories > 4, group the smallest into "Other" or move to a legend below
+
+**Variants:**
+- **A — Identity emblem (decorative)**: the exact canonical palette emblem — 4 arcs at cardinal points, big visual gaps between them, decorative central element (gradient sphere with lime glow). Use this only on About / Brand pages or onboarding splashes; not for live data.
+- **B — Data donut (functional)**: continuous ring with small sector gaps, lime highlight on one category, center holds the headline number. This is the standard data-viz form.
+
+**Canonical example:** `references/chart-05-palette-emblem.png` — Variant A (the palette emblem itself, the seminal reference).
+
 ---
 
 ## How to pick a type (decision flow)
@@ -101,7 +135,9 @@ These are the three patterns canonically adopted for the Laba family. Every char
 2. **Is this dense time-series (many sub-bars per tick)?**
    - 2a. Is the highlight a **range** (e.g. "Wed–Fri performed best")? → Type 1 (dense + rect tooltip)
    - 2b. Is the highlight a **single point** (e.g. "Wednesday spike")? → Type 2 (dense + vertical line + lime pill)
-3. **Is this something else (line chart, scatter, area, donut)?**
+3. **Is this part-of-whole composition with 3-5 categories?**
+   → Type 4 (donut / arc) — Variant B (data donut). Use Variant A only for brand/identity surfaces, not live data
+4. **Is this something else (line chart, scatter, area, treemap, sankey)?**
    → STOP. Brand Book does not yet have a canonical pattern for it. Propose a Brand Book amendment that defines the pattern BEFORE building.
 
 ---
@@ -205,6 +241,43 @@ const LABA_CHART_TOKENS = {
 
 `<LabaInkTooltip/>` renders the ink-on-black floating pill with a small connector line.
 
+### Type 4 sketch — donut / arc with external pill labels
+
+```tsx
+<PieChart>
+  <defs>
+    {/* Gap-fill pattern: tick marks between sectors (the hatch motif at miniature scale) */}
+    <pattern id="labaSectorGap" patternUnits="userSpaceOnUse" width="2" height="6">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" strokeWidth="1" />
+    </pattern>
+  </defs>
+  <Pie
+    data={data}
+    dataKey="value"
+    innerRadius="65%"        // donut, not pie — hollow center for the headline number
+    outerRadius="92%"
+    paddingAngle={2}          // small angular gap between sectors (tick-mark territory)
+    stroke="none"
+    cornerRadius={0}
+  >
+    {data.map((d, i) => (
+      <Cell key={i} fill={d.highlight ? "var(--accent)" : `var(--n-${d.weight ?? 300})`} />
+    ))}
+  </Pie>
+  {/* Center label — Display (40/700) + Small muted */}
+  <text x="50%" y="48%" textAnchor="middle" dominantBaseline="central"
+    fontSize={40} fontWeight={700} fill="var(--ink)">
+    {total}
+  </text>
+  <text x="50%" y="62%" textAnchor="middle" dominantBaseline="central"
+    fontSize={14} fontWeight={400} fill="var(--n-500)">
+    {centerLabel}
+  </text>
+</PieChart>
+```
+
+External pill labels are rendered as absolute-positioned `<LabaSectorPill/>` components anchored by polar coordinates relative to the chart center — Recharts does not place these well by default, so render them as a sibling overlay layer.
+
 ---
 
 ## Anti-patterns (flag on sight)
@@ -221,6 +294,10 @@ These are immediate Critical violations — do NOT ship a chart that does any of
 8. **Animated bar growth on mount > 200ms** — feels playful. Subtle 150-200ms ease in.
 9. **Lime text on white background anywhere in the chart** — lime is ALWAYS a fill, never a text color (contrast ~1.7:1, fails AA).
 10. **Charts inside grey cards** — chart card is WHITE, surrounding page bg is grey. Don't nest a chart inside an inset.
+11. **Pie chart (no hollow center) for Type 4** — we use donut, not pie. A solid pie chart with text on top of sectors is corporate dashboard aesthetic and breaks the brand.
+12. **Type 4 with >4 external pill labels** — when categories exceed 4, group the tail into "Other" or use a separate legend list below. Labels orbiting the donut beyond 4 becomes visually noisy.
+13. **Rainbow donut sectors** — same rule as bar charts: ONE accent (lime or tenant override), rest in neutral scale. Donuts with red/yellow/blue/green sectors are forbidden.
+14. **Type 4 Variant A (identity emblem) used for live data** — the four-arc emblem with big gaps and gradient center is a brand/identity surface. Live data uses Variant B (continuous donut, small sector gaps).
 
 ---
 
@@ -305,5 +382,10 @@ Rationale: [why this type fits the data]
 
 ---
 
-**Brand Book source-of-truth:** Scoutius Brand Book v1.0 § Data viz (4 canonical rules) + § Color (60-30-10-1 + lime reservation).
-**Canonical visual references:** `references/chart-01-application-status.png`, `references/chart-02-candidates-online.png`, `references/chart-03-response-rate.png`, `references/chart-04-dashboard-overview.png`.
+**Brand Book source-of-truth:** Scoutius Brand Book v1.0 § Data viz (4 canonical rules) + § Color (60-30-10-1 + lime reservation + canonical palette emblem).
+**Canonical visual references:**
+- `references/chart-01-application-status.png` — Type 1 (dense bars + rect tooltip)
+- `references/chart-02-candidates-online.png` — Type 2 (dense bars + vertical line + lime pill)
+- `references/chart-03-response-rate.png` — Type 3 (pill bars + hatch-topped lime + ink tooltip)
+- `references/chart-04-dashboard-overview.png` — Dashboard composition reference
+- `references/chart-05-palette-emblem.png` — **The seminal palette emblem** (source of brand identity; canonical Type 4 Variant A; mood reference for "is this on-brand?")
