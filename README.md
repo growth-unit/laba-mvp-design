@@ -25,17 +25,49 @@ The stock `design` plugin returns generic feedback ("improve hierarchy", "Please
 - **Block known anti-patterns** explicitly listed in the Brand Book (3 lime cells in a pipeline row, UPPERCASE Ukrainian labels, grey-on-grey card backgrounds, italic Urbanist, lime as success color)
 - **Speak in our voice** — no "sorry", no "please try again later", no emoji in microcopy, no "Are you sure you want to perform this operation"
 
-## How to install (local marketplace)
+## How to install (for teammates)
 
-```bash
-# 1. Symlink this repo into Claude's marketplaces directory
-ln -s "$(pwd)" ~/.claude/plugins/marketplaces/laba-mvp-design-marketplace
+### Option A — Via Claude Code UI (recommended)
 
-# 2. Open Claude Code → Customize → Personal plugins → "+" → Add from local marketplace
-#    Point it at ~/.claude/plugins/marketplaces/laba-mvp-design-marketplace
+1. Open Claude Code → **Customize** → **Plugins** → **Code** tab
+2. Click **"+"** (add marketplace) → paste this URL:
+   ```
+   https://github.com/growth-unit/laba-mvp-design
+   ```
+3. Claude Code clones the marketplace; the `laba-mvp-design` plugin appears as an available card
+4. Click **Install** on the card
+5. The five skills become available with the `laba-` prefix:
+   - `/laba-critique`, `/laba-ux-copy`, `/laba-design-system`, `/laba-handoff`, `/laba-data-viz`
+
+### Option B — Via slash command (if your environment supports `/plugin`)
+
+```
+/plugin marketplace add growth-unit/laba-mvp-design
+/plugin install laba-mvp-design@laba-mvp-design-marketplace
 ```
 
-Once installed, the four skills become available with the `laba-` prefix.
+### Option C — Local development (cloning the repo yourself)
+
+```bash
+# Clone this repo anywhere on your machine
+git clone https://github.com/growth-unit/laba-mvp-design.git ~/projects/laba-mvp-design
+
+# Symlink it into Claude's marketplaces directory
+ln -s ~/projects/laba-mvp-design ~/.claude/plugins/marketplaces/laba-mvp-design-marketplace
+
+# Then use Option A above, but the marketplace is already registered
+```
+
+### Verifying installation
+
+Type `/laba` in any Claude Code chat — autocompletion should show all 5 skills.
+If they don't appear, see "Troubleshooting" below.
+
+### Troubleshooting
+
+- **Plugin card doesn't appear after adding the marketplace** — make sure your `marketplace.json` has `version` and `homepage` fields in each plugin entry (this repo's marketplace.json is the canonical example). Restart Claude Code after marketplace registration.
+- **Slash command `/plugin` not available** — your Claude environment (web / desktop) may not expose `/plugin`. Use Option A (UI) instead.
+- **Skills visible but don't trigger** — check `~/.claude/settings.json` → `enabledPlugins` includes `"laba-mvp-design@laba-mvp-design-marketplace": true`. The Install button should set this automatically.
 
 ## Stock `design` plugin — coexistence
 

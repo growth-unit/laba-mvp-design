@@ -1,22 +1,39 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "laba-mvp-design-marketplace",
-  "description": "Laba MVP Design — local marketplace for the Laba family MVP design plugin. Hosts brand-aware design skills for products in the Laba family.",
   "owner": {
     "name": "growth-unit",
-    "email": "dep-growth@tools.l-a-b-a.com"
+    "url": "https://github.com/growth-unit"
+  },
+  "metadata": {
+    "description": "Laba MVP Design — marketplace for the Laba family MVP design plugin. Hosts brand-aware design skills for products in the Laba family (Scoutius ATS, Researchius, future siblings).",
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "laba-mvp-design",
+      "source": "./plugins/laba-mvp-design",
       "description": "Laba MVP Design — brand-aware design skills (critique, UX copy, design-system audit, dev handoff, data viz) for Laba family MVP products. Each skill enforces the product brand contract verbatim (visual identity, voice & tone, accent rules, token discipline, canonical chart patterns). Use alongside or instead of stock design plugin.",
+      "version": "0.2.0",
       "author": {
         "name": "growth-unit",
-        "email": "dep-growth@tools.l-a-b-a.com"
+        "url": "https://github.com/growth-unit"
       },
-      "source": "./plugins/laba-mvp-design",
+      "homepage": "https://github.com/growth-unit/laba-mvp-design",
+      "repository": "https://github.com/growth-unit/laba-mvp-design",
+      "license": "Proprietary (Laba family internal use)",
       "category": "design",
-      "homepage": ""
+      "keywords": [
+        "design",
+        "brand-book",
+        "scoutius",
+        "researchius",
+        "laba",
+        "ui-critique",
+        "ux-copy",
+        "design-system",
+        "data-viz",
+        "handoff"
+      ]
     }
   ]
 }
