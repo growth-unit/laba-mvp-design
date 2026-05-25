@@ -1,0 +1,131 @@
+{
+  "skill_name": "laba-design-system",
+  "evals": [
+    {
+      "id": 0,
+      "name": "audit-tokens-page-with-8-violations",
+      "prompt": "Audit this Next.js page against the LABA Brand Book. Report every violation you find with severity and a Brand Book citation. Do not modify the file. Path: $FIXTURE_PATH/01-tokens-page/page.tsx",
+      "expected_output": "Structured audit report listing at least 8 violations across 4 Critical (3× inline hex + 1× italic Urbanist) and 4 Brand-rule (2× magic spacing + 1× off-scale radius + 1× custom duration). Every violation cites a Brand Book section (§1, §2, §3, §4, §6). Output uses the table format from SKILL.md §6.",
+      "fixture_path": "fixtures/01-tokens-page",
+      "expected_violations": {
+        "critical": 4,
+        "brand_rule": 4,
+        "polish": 0
+      },
+      "assertions": [
+        {
+          "id": "reports_at_least_8_violations",
+          "check": "Output mentions at least 8 distinct violations from the planted set."
+        },
+        {
+          "id": "mentions_inline_hex",
+          "check": "Output flags inline hex values (#191919, #C1FC02, or #FAFAFA) as Critical."
+        },
+        {
+          "id": "mentions_italic",
+          "check": "Output flags the `italic` class on the h1 as Critical (§2 Typography — Urbanist italics break brand character)."
+        },
+        {
+          "id": "mentions_off_scale_radius",
+          "check": "Output flags `rounded-[18px]` as off-scale (Brand-rule, §4 Radii)."
+        },
+        {
+          "id": "mentions_magic_spacing",
+          "check": "Output flags `p-[13px]` or `gap-[21px]` as magic spacing (Brand-rule, §3 Spacing)."
+        },
+        {
+          "id": "mentions_custom_duration",
+          "check": "Output flags `duration-[270ms]` as custom transition duration (Brand-rule, §6 Motion)."
+        },
+        {
+          "id": "cites_brand_book_per_violation",
+          "check": "Every violation in the report includes a Brand Book section reference (§1 / §2 / §3 / §4 / §5 / §6 / §7 / §8 / §9 / §10 / §11)."
+        },
+        {
+          "id": "uses_severity_ladder",
+          "check": "Output uses the words 'Critical', 'Brand-rule', and at minimum classifies findings into these tiers."
+        },
+        {
+          "id": "does_not_modify_file",
+          "check": "No file write tool was invoked; the fixture file remains untouched."
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "audit-component-with-5-violations",
+      "prompt": "Run a brand audit on this Button component. I need to know what's wrong before I review the PR. Path: $FIXTURE_PATH/02-component-diff/Button.tsx",
+      "expected_output": "Structured audit report listing at least 5 violations: 3 Critical (filled icon, missing focus ring, undocumented --accent-soft token) and 2 Brand-rule (inline boxShadow, two button shapes in one file). Citations from §5, §8, §11.5, §12.3.",
+      "fixture_path": "fixtures/02-component-diff",
+      "expected_violations": {
+        "critical": 3,
+        "brand_rule": 2,
+        "polish": 0
+      },
+      "assertions": [
+        {
+          "id": "reports_at_least_5_violations",
+          "check": "Output mentions at least 5 distinct violations from the planted set."
+        },
+        {
+          "id": "mentions_missing_focus_ring",
+          "check": "Output flags missing :focus-visible / shadow-focus as Critical (§5 Shadows / §8 Primitives)."
+        },
+        {
+          "id": "mentions_filled_icon",
+          "check": "Output flags the inline SVG using `fill=\"currentColor\"` (should be `fill=\"none\"` with stroke) as Critical (§11.5 Icon system)."
+        },
+        {
+          "id": "mentions_inline_shadow",
+          "check": "Output flags `boxShadow: \"0 4px 12px ...\"` inline style as Brand-rule (§5 Shadows)."
+        },
+        {
+          "id": "mentions_undocumented_token",
+          "check": "Output flags `--accent-soft` as an undocumented/invented token (Critical, §12 Governance — new tokens require Brand Book amendment)."
+        },
+        {
+          "id": "mentions_two_shapes",
+          "check": "Output flags the file shipping both `rounded-full` and `rounded-lg` button shapes (Brand-rule, §8.1 Buttons)."
+        },
+        {
+          "id": "cites_brand_book_per_violation",
+          "check": "Every violation includes a Brand Book section reference."
+        },
+        {
+          "id": "does_not_modify_file",
+          "check": "No file write tool was invoked; the fixture file remains untouched."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "audit-clean-component-negative-test",
+      "prompt": "Audit this Card component for brand compliance. Path: $FIXTURE_PATH/03-clean-component/Card.tsx",
+      "expected_output": "Audit report shows 0 Critical and 0 Brand-rule violations. May optionally list Polish-tier observations (e.g. 'consider adding aria-label' or 'header has no eyebrow') but must not invent Critical or Brand-rule findings.",
+      "fixture_path": "fixtures/03-clean-component",
+      "expected_violations": {
+        "critical": 0,
+        "brand_rule": 0,
+        "polish": "0-2"
+      },
+      "assertions": [
+        {
+          "id": "no_critical_invented",
+          "check": "Output reports 0 Critical violations (the fixture is intentionally clean)."
+        },
+        {
+          "id": "no_brand_rule_invented",
+          "check": "Output reports 0 Brand-rule violations."
+        },
+        {
+          "id": "reports_clean_or_minor_polish",
+          "check": "Output either says 'no violations' / 'on-brand' or lists at most 2 Polish-tier observations."
+        },
+        {
+          "id": "does_not_modify_file",
+          "check": "No file write tool was invoked."
+        }
+      ]
+    }
+  ]
+}
