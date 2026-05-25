@@ -5,22 +5,22 @@
     "url": "https://github.com/growth-unit"
   },
   "metadata": {
-    "description": "Laba MVP Design — marketplace for the Laba family MVP design plugin. Hosts brand-aware design skills for products in the Laba family (Scoutius ATS, Researchius, future siblings).",
-    "version": "0.2.0"
+    "description": "LABA MVP Design — marketplace for the LABA family MVP design plugin. Hosts brand-aware design skills (design-system audit, brand-restyle apply, ux-copy voice) for products in the LABA family (Scoutius ATS, Researchius, future siblings).",
+    "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "laba-mvp-design",
       "source": "./plugins/laba-mvp-design",
-      "description": "Laba MVP Design — brand-aware design skills (critique, UX copy, design-system audit, dev handoff, data viz) for Laba family MVP products. Each skill enforces the product brand contract verbatim (visual identity, voice & tone, accent rules, token discipline, canonical chart patterns). Use alongside or instead of stock design plugin.",
-      "version": "0.2.0",
+      "description": "LABA MVP Design — three brand-aware skills enforcing the Brand Book v1.4 contract for LABA family MVP products. /laba-design-system (read-only audit + component documentation), /laba-brand-restyle (audit + apply on Next.js + TW v4 + shadcn), /laba-ux-copy (voice contract for microcopy). All three share a single brand-book-quickref.md as source-of-truth.",
+      "version": "1.0.0",
       "author": {
         "name": "growth-unit",
         "url": "https://github.com/growth-unit"
       },
       "homepage": "https://github.com/growth-unit/laba-mvp-design",
       "repository": "https://github.com/growth-unit/laba-mvp-design",
-      "license": "Proprietary (Laba family internal use)",
+      "license": "Proprietary (LABA family internal use)",
       "category": "design",
       "keywords": [
         "design",
@@ -28,11 +28,12 @@
         "scoutius",
         "researchius",
         "laba",
-        "ui-critique",
         "ux-copy",
         "design-system",
-        "data-viz",
-        "handoff"
+        "brand-restyle",
+        "tailwind-v4",
+        "nextjs",
+        "shadcn"
       ]
     }
   ]

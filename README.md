@@ -1,138 +1,143 @@
 # laba-mvp-design
 
-**Laba MVP Design** — brand-aware Claude Code plugin for the Laba family of MVP products (Scoutius ATS, Researchius, and future siblings).
+**LABA MVP Design** — brand-aware Claude Code plugin for the LABA family of MVP products (Scoutius ATS, Researchius, and future siblings).
 
-A personalized fork of Anthropic's stock `design` plugin, tuned to the canonical brand contract for the Laba family: calm tech, monochrome + accent palette, Urbanist typography, 60-30-10-1 accent rule, English-only voice (Direct · Calm · Precise · Friendly).
+Three focused skills calibrated to the canonical LABA Brand Book v1.4: calm-tech identity, monochrome + accent palette, Urbanist typography, strict 60-30-10-1 accent rule, English-only voice (Direct · Calm · Precise · Friendly).
+
+> ## ⚠️ v1.0.0 — BREAKING release
+>
+> v1.0.0 drops three skills that existed in v0.3 (`/laba-critique`, `/laba-handoff`, `/laba-data-viz`) and tightens the remaining three around a single shared `brand-book-quickref.md` (Brand Book v1.4 lockstep).
+>
+> **Migration:**
+> - `/laba-critique` (visual critique of a screen) → use `/laba-design-system` on the underlying code instead; for raw screenshot critique, ask Claude directly with the Brand Book HTML open.
+> - `/laba-handoff` (dev specs from a design) → `/laba-brand-restyle` now applies changes directly to a Next.js + Tailwind v4 + shadcn/ui codebase; dev specs are no longer the workflow.
+> - `/laba-data-viz` (chart patterns) → chart rules absorbed into `/laba-brand-restyle` polish layer (Recharts theme, anti-patterns, even-tick intervals, `var(--accent)` cascade).
+>
+> Old skills are recoverable from git history: `git log -- plugins/laba-mvp-design/skills/laba-critique/`.
 
 ## What's in this plugin
 
-Six skills with the `laba-*` prefix — they coexist with the stock Anthropic `design` plugin (no name conflicts):
+Three skills with the `laba-*` prefix — they coexist with the stock Anthropic `design` plugin (no name conflicts):
 
-| Skill | What it does |
-|---|---|
-| `/laba-critique` | Reviews a Laba product screen against the Brand Book, returns Severity → Cited rule → Fix |
-| `/laba-ux-copy` | Writes/reviews UX copy in canonical Laba voice with full DO/DON'T fewshot from Brand Book § Voice baked in |
-| `/laba-design-system` | DS watchdog (read-only) — catches inline hex, magic spacing, custom radii, italic Urbanist, mixed icon sets, undocumented tokens |
-| `/laba-brand-restyle` | **NEW in v0.3** · Apply counterpart to `laba-design-system` — audits AND auto-fixes brand violations in a Next.js + Tailwind v4 + shadcn/ui codebase. Four ordered layers (foundations → primitives → patterns → polish), per-layer user confirmation, one git commit per layer. Self-contained with bundled `references/brand-book-quickref.md` synced to canonical Brand Book v1.4. |
-| `/laba-handoff` | Generates buildable dev specs referencing `tailwind.config.ts` / `globals.css` tokens, with mandatory `prefers-reduced-motion` block |
-| `/laba-data-viz` | Designs/builds dashboard charts in canonical Laba style — 3 canonical types (dense bars + rect tooltip, dense bars + vertical line + lime pill, pill bars + hatch + ink tooltip) with Recharts code patterns |
+| Skill | Mode | What it does |
+|---|---|---|
+| `/laba-design-system` | read-only | Audit any TSX/CSS/Tailwind code against Brand Book v1.4. Returns a structured report with severity (Critical · Brand-rule · Polish) and verbatim §-citations. Mode B also writes component documentation against a strict template. Never edits files. |
+| `/laba-brand-restyle` | write | Audit + apply brand contract on a whole Next.js + Tailwind v4 + shadcn/ui codebase. Four ordered layers (foundations → primitives → patterns → polish), per-layer user confirmation, one git commit per layer. Recoverable layer-by-layer via `git revert`. |
+| `/laba-ux-copy` | advisor | Write/review microcopy in canonical LABA voice (Direct · Calm · Precise · Friendly; never Anxious · Apologetic · Corporate · Playful). Strips "sorry", "please", "successfully", "try again later", "Are you sure", emoji, exclamation marks. English-only. |
 
-## Why this exists (the short version)
+## Why this exists
 
-The stock `design` plugin returns generic feedback ("improve hierarchy", "Please review the design"). Laba family products have a strict brand contract — a critique without citing Brand Book rules has near-zero value for us. These skills:
+The stock Anthropic `design` plugin returns generic feedback ("improve hierarchy", "Please review the design"). LABA family products have a strict brand contract — a critique without citing Brand Book rules has near-zero value for us. These three skills:
 
-- **Cite Brand Book sections verbatim** in every output
-- **Enforce the 1% accent rule** (one lime per screen, not per component)
-- **Block known anti-patterns** explicitly listed in the Brand Book (3 lime cells in a pipeline row, UPPERCASE Ukrainian labels, grey-on-grey card backgrounds, italic Urbanist, lime as success color)
-- **Speak in our voice** — no "sorry", no "please try again later", no emoji in microcopy, no "Are you sure you want to perform this operation"
+- **Cite Brand Book sections verbatim** — §1 Color, §2 Typography, §8.1 Buttons, §11.5 Icon system, etc.
+- **Enforce the 1% accent rule** — one lime per screen, not per component.
+- **Block known anti-patterns** — italic Urbanist, off-scale radii, mixed icon families, Unicode glyphs as UI, accent as status color.
+- **Speak in our voice** — no "sorry", no "please try again later", no emoji in microcopy.
+
+All three share a single source-of-truth file: `laba-brand-restyle/references/brand-book-quickref.md`. When the canonical Brand Book bumps, this one file is re-synced and the three skills stay in lockstep (Brand Book §12.5 governance).
 
 ## How to install (for teammates)
 
 ### Option A — Via Claude Code UI (recommended)
 
-1. Open Claude Code → **Customize** → **Plugins** → **Code** tab
-2. Click **"+"** (add marketplace) → paste this URL:
+1. Open Claude Code → **Customize** → **Plugins** → **Code** tab.
+2. Click **"+"** (add marketplace) → paste:
    ```
    https://github.com/growth-unit/laba-mvp-design
    ```
-3. Claude Code clones the marketplace; the `laba-mvp-design` plugin appears as an available card
-4. Click **Install** on the card
-5. The six skills become available with the `laba-` prefix:
-   - `/laba-critique`, `/laba-ux-copy`, `/laba-design-system`, `/laba-brand-restyle`, `/laba-handoff`, `/laba-data-viz`
+3. Claude Code clones the marketplace; the `laba-mvp-design` plugin appears as an available card.
+4. Click **Install** on the card.
+5. The three skills become available with the `laba-` prefix:
+   - `/laba-design-system`, `/laba-brand-restyle`, `/laba-ux-copy`.
 
-### Option B — Via slash command (if your environment supports `/plugin`)
+### Option B — Via slash command
 
 ```
 /plugin marketplace add growth-unit/laba-mvp-design
 /plugin install laba-mvp-design@laba-mvp-design-marketplace
 ```
 
-### Option C — Local development (cloning the repo yourself)
+### Option C — Local development
 
 ```bash
-# Clone this repo anywhere on your machine
 git clone https://github.com/growth-unit/laba-mvp-design.git ~/projects/laba-mvp-design
-
-# Symlink it into Claude's marketplaces directory
 ln -s ~/projects/laba-mvp-design ~/.claude/plugins/marketplaces/laba-mvp-design-marketplace
-
-# Then use Option A above, but the marketplace is already registered
 ```
 
 ### Verifying installation
 
-Type `/laba` in any Claude Code chat — autocompletion should show all 6 skills.
-If they don't appear, see "Troubleshooting" below.
+Type `/laba` in any Claude Code chat — autocompletion should show exactly **3 skills**. If you see 6, you have an old version cached — restart Claude Code.
 
-### Troubleshooting
+### Upgrading from v0.3 to v1.0
 
-- **Plugin card doesn't appear after adding the marketplace** — make sure your `marketplace.json` has `version` and `homepage` fields in each plugin entry (this repo's marketplace.json is the canonical example). Restart Claude Code after marketplace registration.
-- **Slash command `/plugin` not available** — your Claude environment (web / desktop) may not expose `/plugin`. Use Option A (UI) instead.
-- **Skills visible but don't trigger** — check `~/.claude/settings.json` → `enabledPlugins` includes `"laba-mvp-design@laba-mvp-design-marketplace": true`. The Install button should set this automatically.
+1. Update the plugin in Claude Code (Customize → Plugins → laba-mvp-design → Update).
+2. The three dropped skills (`/laba-critique`, `/laba-handoff`, `/laba-data-viz`) will disappear from autocomplete.
+3. Adjust any workflows that depended on them — see Migration table at the top.
 
 ## Stock `design` plugin — coexistence
 
-Keep Anthropic's stock `design` plugin enabled. Our skills have different names (`/laba-critique` vs `/design-critique`), so there's no conflict.
+Keep Anthropic's stock `design` plugin enabled. Our skills have different names (`/laba-design-system` vs `/design-critique`), so there's no conflict.
 
-Use stock `/design-critique` when reviewing a **non-Laba** surface (e.g. someone else's portfolio, generic design help). Use `/laba-critique` when the surface belongs to a Laba family product.
+Use stock `/design-critique` when reviewing a **non-LABA** surface (someone else's portfolio, generic design help). Use the `laba-*` skills when the surface belongs to a LABA family product.
 
 ## Project structure
 
 ```
 laba-mvp-design/
 ├── .claude-plugin/
-│   └── marketplace.json              # Local marketplace manifest
+│   └── marketplace.json              # marketplace manifest
 ├── plugins/
 │   └── laba-mvp-design/
 │       ├── .claude-plugin/
-│       │   └── plugin.json           # Plugin manifest
+│       │   └── plugin.json           # plugin manifest
 │       └── skills/
-│           ├── laba-critique/SKILL.md
-│           ├── laba-ux-copy/SKILL.md
-│           ├── laba-design-system/SKILL.md
-│           ├── laba-handoff/SKILL.md
-│           └── laba-data-viz/
+│           ├── laba-design-system/
+│           │   ├── SKILL.md
+│           │   ├── references/{audit-rules.md, component-doc-template.md}
+│           │   └── evals/{evals.json, fixtures/}
+│           ├── laba-brand-restyle/
+│           │   ├── SKILL.md
+│           │   ├── references/{brand-book-quickref.md, restyle-recipes.md, stack-assumptions.md}
+│           │   └── evals/{evals.json, fixtures/}
+│           └── laba-ux-copy/
 │               ├── SKILL.md
-│               └── references/           # canonical chart screenshots
+│               ├── references/{voice-fewshot.md, pattern-library.md}
+│               └── evals/{evals.json, fixtures/}
 ├── README.md
 └── .gitignore
 ```
 
 ## Brand contract reference
 
-All four skills are self-contained — they include the relevant Brand Book sections inline (palette, type scale, voice axes, DO/DON'T examples). They work without access to any external knowledge base.
+The canonical Brand Book lives at `~/Desktop/Vlad's Wiki/design/LABA Brand Book.html` (v1.4, internal). The plugin bundles a distilled `brand-book-quickref.md` at `laba-brand-restyle/references/` — all three skills `Read` it at runtime as the single source-of-truth (Variant C architecture: master + readers).
 
-When the underlying brand contract changes, **the skills must be updated to match**. There is no runtime fetch — the inline content is the contract.
+When the canonical book bumps, re-sync the quickref's `brand-book-version` field — the three skills will refuse to run if the version drifts (lockstep enforcement per Brand Book §12.5).
 
-## Status
+## Changelog
 
-Built **2026-05-16**. Current version: **v0.3.0** (added `/laba-brand-restyle`).
+### v1.0.0 — 2026-05-25 · **BREAKING**
 
-v0.3 (apply counterpart to laba-design-system):
-- New `/laba-brand-restyle` skill — first **write-capable** Laba skill. Takes a Next.js + Tailwind v4 + shadcn/ui codebase, audits against Brand Book v1.4, applies fixes in four ordered layers (foundations / primitives / patterns / polish) with per-layer user confirmation and one git commit per layer.
-- Bundles `references/brand-book-quickref.md` (distilled tokens + forbidden patterns), `references/restyle-recipes.md` (25+ wrong→right code transformations), `references/stack-assumptions.md` (file-location heuristics for stack detection).
-- Includes `evals/fixtures/sample-mvp/` — minimal Next.js synthetic with 14+ planted violations across all four layers, for self-test before invocation on real projects.
-- Tested via eval harness: 22/22 assertions passed (100% pass rate, +12 pp vs baseline without skill).
+- **Removed:** `/laba-critique`, `/laba-handoff`, `/laba-data-viz`. Their functionality is absorbed by the three remaining skills (see Migration table at top).
+- **Refactored:** `/laba-design-system` rewritten for Brand Book v1.4 + `references/` architecture. Read-only contract made explicit (never edits code). New `audit-rules.md` (28 rules across 5 layers with grep patterns + severity + citations) and `component-doc-template.md` (Mode B). Eval harness: 21 assertions across 3 fixtures, +9.5pp vs baseline.
+- **Refactored:** `/laba-ux-copy` rewritten for Brand Book v1.4 + `references/` architecture. Stale "Phase 1.5 cleanup" narrative removed. New `voice-fewshot.md` (24 DO + 19 DON'T rows + per-word "why banned" rationale) and `pattern-library.md` (8 per-situation templates with adjacent-pattern disambig). Eval harness: 16 assertions across 3 fixtures, +6.25pp vs baseline.
+- **Unchanged:** `/laba-brand-restyle` (v0.3.0 release stands; the master `brand-book-quickref.md` it owns now also serves as SSOT for the two other skills).
+- **Architecture:** All three skills now share a single `brand-book-quickref.md` master at `laba-brand-restyle/references/`. One file = one drift point when Brand Book v1.5 ships.
 
-v0.1 (initial release):
-- 4 skills (HIGHEST + HIGH priority — critique, ux-copy, design-system, handoff)
-- Self-contained brand contract extracts in each `SKILL.md`
-- Local marketplace structure ready for symlink install
+### v0.3 (2026-05-25 · pre-1.0)
 
-v0.2 (data-viz canonical patterns):
-- New `/laba-data-viz` skill — 3 canonical chart types (dense bars + rect tooltip, dense bars + vertical line + lime pill, pill bars + hatch + ink tooltip) with full anatomy + Recharts code skeletons + tooltip copy rules + 10 anti-patterns
-- Chart reference screenshots in `references/` (drop into the folder; SKILL.md cites them by filename)
-- Brand Book § Data viz expanded with the same three canonical types
+- Added `/laba-brand-restyle` — first write-capable LABA skill. Audits + applies brand contract on Next.js + Tailwind v4 + shadcn/ui projects. Four-layer workflow with per-layer commits. 22/22 eval assertions (+12pp vs baseline).
 
-What's deferred to v0.3+:
-- `laba-accessibility` skill (MEDIUM-HIGH — accent contrast + reduced-motion checks)
-- Research-synthesis and user-research skills (LOW priority, deferred to post-MVP)
-- Test suite
-- Possible new skills outside stock scope — `/brand-amend`, `/tenant-design`, `/v1-v2-migration`
+### v0.2 (2026-05-19)
+
+- Added `/laba-data-viz` (3 canonical chart types with Recharts patterns). _Removed in v1.0._
+
+### v0.1 (2026-05-16)
+
+- Initial 4 skills (`/laba-critique`, `/laba-ux-copy`, `/laba-design-system`, `/laba-handoff`). Three of these were removed in v1.0; only `/laba-ux-copy` and `/laba-design-system` survive (rewritten).
 
 ## License
 
-Internal — Laba family products only.
+Internal — LABA family products only.
 
 ## Author
 
