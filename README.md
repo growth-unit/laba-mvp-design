@@ -37,8 +37,8 @@ The stock `design` plugin returns generic feedback ("improve hierarchy", "Please
    ```
 3. Claude Code clones the marketplace; the `laba-mvp-design` plugin appears as an available card
 4. Click **Install** on the card
-5. The five skills become available with the `laba-` prefix:
-   - `/laba-critique`, `/laba-ux-copy`, `/laba-design-system`, `/laba-handoff`, `/laba-data-viz`
+5. The six skills become available with the `laba-` prefix:
+   - `/laba-critique`, `/laba-ux-copy`, `/laba-design-system`, `/laba-brand-restyle`, `/laba-handoff`, `/laba-data-viz`
 
 ### Option B — Via slash command (if your environment supports `/plugin`)
 
@@ -61,7 +61,7 @@ ln -s ~/projects/laba-mvp-design ~/.claude/plugins/marketplaces/laba-mvp-design-
 
 ### Verifying installation
 
-Type `/laba` in any Claude Code chat — autocompletion should show all 5 skills.
+Type `/laba` in any Claude Code chat — autocompletion should show all 6 skills.
 If they don't appear, see "Troubleshooting" below.
 
 ### Troubleshooting
@@ -113,8 +113,6 @@ v0.3 (apply counterpart to laba-design-system):
 - Bundles `references/brand-book-quickref.md` (distilled tokens + forbidden patterns), `references/restyle-recipes.md` (25+ wrong→right code transformations), `references/stack-assumptions.md` (file-location heuristics for stack detection).
 - Includes `evals/fixtures/sample-mvp/` — minimal Next.js synthetic with 14+ planted violations across all four layers, for self-test before invocation on real projects.
 - Tested via eval harness: 22/22 assertions passed (100% pass rate, +12 pp vs baseline without skill).
-
-v0.2 (data-viz canonical patterns):
 
 v0.1 (initial release):
 - 4 skills (HIGHEST + HIGH priority — critique, ux-copy, design-system, handoff)
