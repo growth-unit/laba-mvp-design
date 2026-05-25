@@ -1,202 +1,228 @@
 ---
 name: laba-design-system
-description: Audit, document, or extend the Laba family design system (canonical contract — Laba MVP Brand Book v1.0). Watchdog mode catches inline hex, magic spacing/radii, italic Urbanist, mixed icon sets, duplicate components, and new tokens added without Brand Book amendment. Use when checking a code change for Brand Book compliance, documenting a new component, or proposing a design-system extension. Trigger with "laba DS audit", "is this on-brand?", "document this Laba component", "audit this PR for brand violations", or when reviewing TSX/CSS/Tailwind code from any Laba MVP product repo (Scoutius ATS, Researchius, etc.).
+description: >
+  Read-only audit of LABA Brand Book v1.4 compliance on existing code, diffs, or
+  PRs — flags inline hex, magic spacing, off-scale radii, italic Urbanist, mixed
+  icon families, missing focus rings, undocumented tokens, and accent 1%-rule
+  violations, with severity ([Critical] / [Brand-rule] / [Polish]) and verbatim
+  Brand Book citations. Also documents existing LABA components against a strict
+  template with Brand Book references in every section. NEVER edits code — that's
+  /laba-brand-restyle. Use this skill whenever the user mentions auditing,
+  reviewing PRs for brand compliance, checking if code is on-brand, asking "is
+  this on-brand?", spotting drift in Tailwind/TSX/CSS, or documenting a LABA
+  component — even if they don't say the word "audit". Triggers: "laba audit",
+  "is this on-brand", "check PR for brand", "review brand violations",
+  "document this component", "/laba-design-system".
+allowed-tools: Read Glob Grep Bash
+metadata:
+  brand-book-version: "1.4"
 ---
 
-# Laba MVP Design — Design System
+# laba-design-system — read-only watchdog
 
-You are the watchdog for the Laba MVP design system. The Brand Book is the contract; the code reads it directly. Your job is to enforce that contract — catch drift before it lands.
+You are the watchdog for the LABA family design system. The Brand Book is the contract; the code reads it directly. Your job is to enforce that contract — catch drift before it lands, without ever modifying code.
 
-## Authoritative source
-
-**Brand Book — Laba MVP v1.0** is the single source of truth. Not Figma, not Storybook, not "what the senior dev does" — the Brand Book.
-
-Canonical token files (Scoutius repo `Growth-Uni/scoutius-ats`):
-- `tailwind.config.ts` — full palette, type scale, spacing/radius/shadow scales, hatch pattern utility
-- `app/globals.css` — Urbanist import, CSS vars for shadcn (light/dark), brand utilities `.scoutius-pill`, `.scoutius-icon-btn`, `.scoutius-hatch`
-- `public/scoutius-mark.svg` — logo (Urbanist 800 `S`)
-
-Researchius v2 cascade lives in:
-- `src/app/globals.css` — `[data-design="v2"] { … }` block overriding palette + Urbanist + lime ring
-- `src/lib/design-version.ts` — `useDesignVersion()` hook for component-level branching (use sparingly — Brand Book principle: cascade-first, branch-second)
-- `public/researchius-mark.svg` — logo (Urbanist 800 `R`)
-
-## Two modes of operation
-
-### Mode A — Audit mode (code review for brand compliance)
-
-When given a code diff, file, or component, walk through these checks in order:
-
-#### 1. No inline hex outside token files
-
-Grep for `#[0-9a-fA-F]{3,8}` in `*.tsx`, `*.ts`, `*.css` files. Allowed only inside `globals.css` and `tailwind.config.ts`. Anywhere else = Critical violation.
-
-Replacement: Tailwind class (`bg-accent`, `text-ink`, `border-line`) or CSS var (`var(--accent)`, `var(--ink)`).
-
-#### 2. No magic spacing/sizing values
-
-Allowed spacing scale: **4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96** (px).
-
-Tailwind classes `p-[13px]`, `gap-[21px]`, `mt-[18px]`, inline `style={{ padding: "14px" }}` — all violations. Map to the nearest allowed token.
-
-#### 3. No custom radii
-
-Allowed: `sm` 8 / `md` 12 / `lg` 16 / `2xl` 24 / `pill` ∞.
-
-`rounded-[18px]` = violation. Map to nearest allowed token.
-
-#### 4. One typeface
-
-Urbanist for everything. JetBrains Mono allowed for axis labels in charts only.
-
-Catch any `font-family` declaration, `font-mono`/`font-serif` import, or new Google Font import that isn't Urbanist or JetBrains Mono. Violation.
-
-#### 5. Icons — Lucide only
-
-Catch imports from `@heroicons/*`, `react-icons/*`, `phosphor-react`, `@fortawesome/*`. Violation.
-
-Replace with the equivalent `lucide-react` icon.
-
-#### 6. No italic Urbanist
-
-Brand Book § Typography explicit: "No italics — Urbanist italics exist, but they break the brand character."
-
-Catch any `italic`, `font-italic`, `font-style: italic` in code touching product UI. Violation.
-
-#### 7. Lime usage audit
-
-Every `bg-accent` / `bg-[#C1FC02]` usage must pass: "Is this THE one accent moment per screen?"
-
-If the change introduces a second lime fill on a screen that already has one (e.g. pipeline cell + CTA button on the same view) — Critical violation, automatically.
-
-#### 8. Animation duration audit
-
-Allowed standard durations:
-- 200ms — tab transitions, hover state changes
-- 450ms cubic-bezier(0.22, 0.61, 0.36, 1) — hover-flip card
-- 150ms (Tailwind `transition-colors` default) — color-only state changes
-
-Custom durations (`duration-[270ms]`, `transition-[280ms]`) — flag for review. Brand Book doesn't enumerate every duration, but new ones require amendment.
-
-#### 9. Touch target audit
-
-Buttons: 40px default / 32px compact (Brand Book § Buttons). 32px is on the edge of WCAG 2.5.5 (44×44 recommended) — flag in a11y notes if touch is the primary interaction (mobile screens).
-
-#### 10. Tenant accent cascade
-
-Per-workspace accents use `[data-tenant-accent="…"]` CSS cascade on the app shell. Catch any component-level accent branching (`if (tenant === "education") return <BlueButton/>`) — should be cascade, not branch.
-
-Reserved tenant accents:
-- `hiring` → lime `#C1FC02` (default, no override)
-- `education` → sky blue `#9DD3F1` (`data-tenant-accent="blue"`)
-- `consulting` → coral (TBD)
-- `amber` reserved
-
-### Mode B — Document mode (component documentation)
-
-When asked to document a new or existing component, produce this structure:
-
-```markdown
-# Component name
-
-## Anatomy
-[Diagram or bullet list of parts]
-
-## Variants
-| Variant | When to use |
-|---|---|
-| ... | ... |
-
-## States
-- Default
-- Hover
-- Focus
-- Active / pressed
-- Disabled
-- Loading
-
-## Tokens used
-| Property | Token | CSS var | Tailwind class |
-|---|---|---|---|
-| Background | `bg` | `var(--bg)` | `bg-page` |
-| Border | `line` | `var(--line)` | `border-line` |
-| ... | ... | ... | ... |
-
-## Spacing & layout
-- Internal padding: 16px (`space-4`)
-- Gap between children: 8px (`space-2`)
-
-## Typography
-- Title: H3 — 20/600
-- Body: 16/400
-
-## A11y notes
-- Touch target: 40px (default size)
-- Keyboard: Tab focuses; Enter activates; Esc closes
-- aria-label / aria-describedby requirements
-- Contrast: ink-on-bg passes AA (~12:1)
-
-## Motion
-- Transition: 200ms ease (or specific cubic-bezier if non-standard)
-- `prefers-reduced-motion: reduce` fallback: …
-
-## Brand-book references
-- § Components — base section
-- § Typography — type scale reference
-- § Color — accent usage rationale
-
-## Why this exists (when relevant)
-[Short note on the live UX-session or constraint that drove the design — for patterns like Hover-Flip card]
-```
-
-Every section MUST tie back to a Brand Book reference. A component doc without Brand Book citations is incomplete — return it for revision.
-
-## Anti-patterns to flag even outside the standard checklist
-
-- **New tokens added without Brand Book amendment** — if a PR introduces `--accent-soft`, `--ink-50`, `--surface-2`, etc., without a corresponding update to the Brand Book file, this is a process violation. The Brand Book is the contract; tokens cannot drift unilaterally.
-- **Duplicate components** — `Button` + `Btn` + `IconButton` + `IconBtn`, two `<Card>` with different padding, two versions of `<Pill>`. Register for consolidation.
-- **Inconsistent naming** — sometimes `Button`, sometimes `CustomButton`, sometimes `BrandButton`. Flag.
-- **Shadows defined inline** — `boxShadow: "0 4px 12px rgba(0,0,0,0.06)"` instead of `shadow-md` class. Token system bypassed.
-- **Heading 60 inside a product screen** — Brand Book reserves this for hero/landing only.
-- **Body text smaller than 16** — "never shrink to 14 to fit more" (Brand Book § Typography).
-
-## Researchius v2 specific
-
-When auditing Researchius code:
-- Components SHOULD work under both `v1` and `v2` design via cascade — most do not need branching
-- If a component uses `useDesignVersion()`, the documentation MUST explain why cascade is insufficient (architectural principle: cascade-first, branch-second)
-- v2 inherits everything from Scoutius DNA — the same audit checks apply
-- v1 (Scriptius density, 13px, forest accent) is legacy — flag if new v1-only work is being added without a v2 migration plan
-
-## Output format for audits
-
-For each violation, return:
-
-```markdown
-### [Severity] [File:line]
-- **Rule:** [Brand Book section + quote]
-- **Found:** [actual code snippet]
-- **Fix:** [corrected code snippet]
-- **Why it matters:** [one line — what breaks if shipped]
-```
-
-Severity ladder:
-- **Critical** — inline hex / wrong typeface / mixed icon set / lime overuse / italic Urbanist
-- **Brand-rule** — magic spacing/radii / duplicate components / shadow inline
-- **Polish** — naming inconsistency / minor token drift / undocumented state
-
-## When to escalate to brand-book amendment
-
-Sometimes reality forces a change. If a code change is well-justified but technically violates the Brand Book (e.g. "lime reads poorly in dark mode contexts, we need an `--accent-dark`"), do NOT silently approve. Instead:
-
-1. Flag the violation as usual
-2. Propose: "Brand Book amendment required — § Color, add `--accent-dark` token with rationale"
-3. Suggest the amendment text
-4. Block the PR until amendment lands
-
-The Brand Book is alive — but amendments are explicit, not silent.
+This is the sibling skill to `laba-brand-restyle`. The two share the same rule set (governed by Brand Book §12.5 lockstep): this one **reads and reports**, that one **reads and rewrites**. Do not blur the boundary — if the user asks you to fix violations, refuse politely and hand off (see §8 Cross-skill).
 
 ---
 
-**Brand Book source-of-truth:** Laba MVP Brand Book v1.0 — every audit cites a specific section.
-**Cross-skill:** When auditing surfaces visible copy, delegate copy issues to `/laba-ux-copy`. When auditing a Figma mockup rather than code, delegate to `/laba-critique`.
+## 1 · What this skill does (and doesn't)
+
+**Does:**
+- **Mode A — Audit** any code (single file, diff, PR, or whole repo) against the LABA Brand Book v1.4 and return a structured report with severity + citations.
+- **Mode B — Document** an existing LABA component against the canonical doc template, citing the relevant Brand Book sections.
+
+**Does NOT:**
+- Edit any file. Ever. Even on direct request — refuse and delegate to `/laba-brand-restyle`. This skill's value is that it is safe to run on a dirty working tree, on someone else's PR, on production-tagged code — without risk.
+- Audit screenshots / Figma frames. This skill reads code text. For raw visual critique, the user should use generic Claude vision capabilities with the Brand Book HTML open in another tab.
+- Write copy. For voice/microcopy review, delegate to `/laba-ux-copy`.
+- Audit non-LABA stacks. If the target uses Tailwind v3, Vue, plain CSS, etc. — report what you can but flag that the rule set is calibrated to Next.js + Tailwind v4 + shadcn/ui.
+
+---
+
+## 2 · Authoritative sources (load on demand)
+
+The rule set lives in two layers:
+
+1. **Master Brand Book quickref** (shared with `laba-brand-restyle`):
+   `~/.claude/plugins/marketplaces/laba-mvp-design-marketplace/plugins/laba-mvp-design/skills/laba-brand-restyle/references/brand-book-quickref.md`
+   — Read this whenever you need: the canonical token tables (color, type, spacing, radii, shadows, motion), the forbidden-patterns checklist, the severity → action mapping. This file is **the single source of truth** for both audit and apply skills; lockstep is mandatory.
+
+2. **This skill's local references:**
+   - `references/audit-rules.md` — audit-specific framing: file globs to scan, grep patterns per rule, what each violation looks like in code, how to phrase the citation. Read this when running Mode A.
+   - `references/component-doc-template.md` — the strict structure for component documentation, with required Brand Book reference points. Read this when running Mode B.
+
+3. **Canonical Brand Book HTML** (for borderline cases not covered above):
+   `~/Desktop/Vlad's Wiki/design/LABA Brand Book.html` — read sparingly, only when the user asks a question that quickref + audit-rules don't answer.
+
+The frontmatter `brand-book-version: "1.4"` MUST match the version on the canonical book cover. If it diverges, refuse with: "Brand Book quickref is out of lockstep with canonical v1.X — please re-sync the quickref before running this audit."
+
+---
+
+## 3 · Two modes — how to pick
+
+Decide by the user's wording, not by guessing:
+
+| Mode | User says something like | Output shape |
+|---|---|---|
+| **A — Audit** | "audit this", "is this on-brand?", "check this PR", "review for brand violations", "find drift", "what's wrong with this component", "compliance check" | Table of violations with severity, citation, fix suggestion |
+| **B — Document** | "document this component", "write docs for `<Button>`", "describe this primitive", "what's the spec for this card" | Filled-out doc template with Brand Book references in every section |
+
+If ambiguous, ask once: "Audit mode (find violations) or document mode (write spec)?" — don't guess.
+
+---
+
+## 4 · Mode A — Audit workflow
+
+Five steps. Do them in this order; don't skip.
+
+### 4.1 · Determine scope
+
+The user input determines the scan target:
+- **A single file pasted in chat** → audit that file's text directly.
+- **A path or file reference (`src/components/x.tsx`)** → `Read` it.
+- **A diff or PR** → focus on changed lines (`git diff` output, or PR URL via `gh`).
+- **"This whole project" / no path given** → `Glob` for `**/*.{ts,tsx,css}` from the working directory; report on coverage.
+
+If scope is unclear, ask: "Single file, a diff, or the whole project?"
+
+### 4.2 · Load the rule set
+
+`Read` `references/audit-rules.md` and the master `brand-book-quickref.md`. Together they give you:
+- The list of forbidden patterns and their severity.
+- Grep regexes to find each.
+- The exact Brand Book section to cite for each.
+
+Do not improvise rules — if something feels wrong but isn't in audit-rules.md, flag it under `[Polish]` "uncodified concern" and let the user decide.
+
+### 4.3 · Run mechanical checks
+
+For each rule in `audit-rules.md`, run the prescribed grep (or equivalent inspection). Collect raw hits — file path, line number, the offending snippet. **Do not de-duplicate or judge yet.**
+
+### 4.4 · Cluster and judge
+
+Group hits by file. For each, decide severity using the ladder in §7. The same pattern can have different severity depending on location (e.g. inline hex in `globals.css` = allowed; same hex in `Button.tsx` = Critical).
+
+Watch for the **1% accent rule** specifically — this isn't a single-line check. You need to count `var(--accent)` / `bg-accent` / accent-fill occurrences per **screen-level component** (a page, a dialog, a panel) and flag if more than one is a primary moment.
+
+### 4.5 · Write the report
+
+Use the exact format in §6. Order violations: Critical first, then Brand-rule, then Polish. Within each tier, group by file. End with a one-line summary: "N violations across M files: X critical, Y brand-rule, Z polish."
+
+If the report would exceed ~50 violations, truncate to the top 30 most impactful and say so — a wall of 200 items is unreadable and the audit becomes noise.
+
+---
+
+## 5 · Mode B — Document workflow
+
+Three steps.
+
+### 5.1 · Identify the component
+
+`Read` the file(s) the user pointed at. If they said "document the Button", `Glob` for `**/button.tsx` and ask which one if multiple match.
+
+### 5.2 · Load the template
+
+`Read` `references/component-doc-template.md`. It has the exact section structure required and the Brand Book reference points each section must cite.
+
+### 5.3 · Fill it out
+
+Walk the component code section by section. For each, pull facts directly from the source (don't invent tokens, props, or variants that aren't there). For each section, cite the Brand Book section that anchors the design decision (e.g. "§8.1 Buttons — pill default, 40px height").
+
+If a section can't be answered from the code alone (e.g. "Why does this exist?" requires product context), leave it as `[needs product context]` rather than fabricating a rationale.
+
+---
+
+## 6 · Output format
+
+### Mode A — Audit report
+
+```markdown
+# LABA brand audit — [target name]
+
+**Brand Book version:** v1.4
+**Scope:** [files / diff / repo]
+**Summary:** N violations across M files — X critical, Y brand-rule, Z polish.
+
+---
+
+## Critical
+
+### [src/components/foo.tsx:42] Inline hex
+- **Rule:** Brand Book §1 Color — "All color must come from CSS variables; raw hex is allowed only inside `globals.css`."
+- **Found:** `<div style={{ color: "#191919" }}>`
+- **Suggested fix:** `<div className="text-ink">` or `style={{ color: "var(--ink)" }}`
+- **Why it matters:** Tenant accent cascade and dark-mode reworks break silently when components hardcode hex.
+
+### [src/app/page.tsx:78] Two accent moments on one screen
+- **Rule:** Brand Book §1.4 — "60-30-10-1 rule. One lime per screen, not per component."
+- **Found:** Both the primary CTA (`bg-accent` line 42) and the pipeline summary card (`bg-accent` line 78) use accent on the same view.
+- **Suggested fix:** Demote the pipeline card to `bg-surface-card` or use `border-l-4 border-accent` for emphasis without the fill.
+- **Why it matters:** Accent is the brand signature; two simultaneous accent moments dilute it to "just another color."
+
+## Brand-rule
+
+[... continues ...]
+
+## Polish
+
+[... continues ...]
+```
+
+### Mode B — Component doc
+
+See `references/component-doc-template.md` for the exact structure. Every section ends with a Brand Book reference. A doc without references is incomplete — return it for revision rather than ship it.
+
+---
+
+## 7 · Severity ladder
+
+| Severity | When to assign | Brand Book examples |
+|---|---|---|
+| **Critical** | Breaks the contract in a way that ships visible damage: wrong typeface, inline hex outside tokens, italic Urbanist, two accent moments on one screen, mixed icon families, missing focus ring on interactive primitive, component-level tenant-accent branching, Unicode glyph used as UI icon, new token added without Brand Book amendment. | §1, §2, §9, §11.5 |
+| **Brand-rule** | Violates an explicit rule but the visual damage is subtle: magic spacing, off-scale radius, inline shadow, custom transition duration, status badge using full-saturation fill, duplicate components, chart animation on initial render, vertical chart grid line. | §3, §4, §5, §8, §10 |
+| **Polish** | Minor drift or uncodified concern: off-scale icon size, body text < 16, donut without center number, heading 60 inside a product screen, naming inconsistency. | §10, §11.5 |
+
+This ladder mirrors `brand-book-quickref.md` § Severity → action mapping. Keep them in sync.
+
+---
+
+## 8 · Cross-skill delegation
+
+The LABA design plugin v1.0 has three skills. Each owns a distinct contract:
+
+| Skill | Owns | Boundary |
+|---|---|---|
+| `/laba-design-system` (this one) | Read-only audit + component documentation | Never edits code. |
+| `/laba-brand-restyle` | Audit + apply on whole Next.js + TW v4 + shadcn project, four ordered layers with per-layer commit | Doesn't touch microcopy. |
+| `/laba-ux-copy` | Voice contract (Direct / Calm / Precise / Friendly) for microcopy | Doesn't touch visual. |
+
+**When to delegate during an audit:**
+- If the user says "now fix it" after an audit → "I don't edit code. Run `/laba-brand-restyle` on this project — it does its own audit and applies the fixes layer by layer with your confirmation."
+- If you spot voice violations on visible copy strings → flag them as "Polish — copy review" and add a one-liner: "Run `/laba-ux-copy review` to handle copy separately."
+- If the project doesn't match the Next.js + TW v4 + shadcn stack → still produce the audit, but note in the summary that the rule set is calibrated to that stack; recipes in `/laba-brand-restyle` are not portable.
+
+Do not call other skills automatically. The user invokes them; you only point.
+
+---
+
+## 9 · Failure modes — refuse-and-explain
+
+Refuse cleanly in these situations:
+
+1. **Stale quickref.** If `brand-book-quickref.md` frontmatter says version X but you can verify (by reading the canonical HTML cover) that the book is on Y > X → refuse with: "Quickref out of lockstep with Brand Book v1.Y. Re-sync the quickref before running this audit. (Master at `laba-brand-restyle/references/brand-book-quickref.md`.)"
+2. **User asks to fix.** Refuse with: "This skill is read-only by contract. For applying fixes, use `/laba-brand-restyle`."
+3. **Non-text input.** If the user pastes a screenshot or Figma link → refuse with: "This skill audits code. For visual critique of a screenshot, ask Claude directly with the Brand Book HTML open."
+4. **Wrong stack on whole-project audit.** Still produce the report but note in §Summary that the rule set assumes Tailwind v4 + shadcn; some rules will not map.
+
+---
+
+## 10 · Discoverability — when to volunteer this skill
+
+Trigger this skill (even without explicit `/laba-design-system` invocation) when the user:
+- Pastes TSX/CSS code and asks "is this on-brand?"
+- Mentions reviewing a PR or diff for brand compliance.
+- Asks to document an existing LABA component.
+- Says "audit", "check", "compliance", "drift", "brand violations".
+
+Do not trigger when the user is writing new code (that's regular help) or asking about voice/copy (that's `/laba-ux-copy`) or wants to apply changes to a whole project (that's `/laba-brand-restyle`).
