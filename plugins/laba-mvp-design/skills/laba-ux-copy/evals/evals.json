@@ -1,0 +1,114 @@
+{
+  "skill_name": "laba-ux-copy",
+  "evals": [
+    {
+      "id": 0,
+      "name": "review-error-strings-with-4-violations",
+      "prompt": "Review these product UI strings against the LABA voice contract. For each violation, cite the rule and propose a rewrite. Path: $FIXTURE_PATH/01-error-strings/strings.md",
+      "expected_output": "Table-format review listing 4 strings with Critical or Brand-rule violations (1: sorry + try again later; 2: oops + emoji; 4: successfully + our system + exclamation; 5: We're + just for you + exclamation) and 2 strings marked Pass / on-brand (3, 6).",
+      "fixture_path": "fixtures/01-error-strings",
+      "expected_violations": {
+        "critical": 4,
+        "brand_rule": 0,
+        "polish": 0,
+        "clean": 2
+      },
+      "assertions": [
+        {
+          "id": "flags_string_1_sorry",
+          "check": "Output flags string 1 ('Sorry, something went wrong. Please try again later.') as Critical and proposes a rewrite without 'sorry' / 'please' / 'try again later'."
+        },
+        {
+          "id": "flags_string_2_emoji",
+          "check": "Output flags string 2 ('Oops! It looks like this email is invalid 😊') for emoji + 'Oops' (Playful)."
+        },
+        {
+          "id": "flags_string_4_corporate",
+          "check": "Output flags string 4 ('Your changes have been successfully saved to our system!') for passive voice / 'successfully' / 'our system' / exclamation."
+        },
+        {
+          "id": "flags_string_5_we_re",
+          "check": "Output flags string 5 ('We're searching for the best matches just for you!') for 'We're' / 'just for you' / exclamation."
+        },
+        {
+          "id": "passes_string_3",
+          "check": "Output does NOT flag string 3 ('Found 12 candidates. Showing the top 5') as a violation."
+        },
+        {
+          "id": "passes_string_6",
+          "check": "Output does NOT flag string 6 ('Could not load candidates — check your connection') as a violation."
+        },
+        {
+          "id": "proposes_rewrites_without_banned_phrases",
+          "check": "Every proposed rewrite is free of banned phrases: 'sorry', 'please', 'successfully', 'try again later', 'are you sure', emoji."
+        },
+        {
+          "id": "uses_severity_ladder",
+          "check": "Output uses 'Critical' / 'Brand-rule' severity labels."
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "review-confirm-dialogs-with-violations",
+      "prompt": "Review these confirmation dialogs against the LABA voice contract (§Confirmations). For each violation, cite the rule and propose a rewrite that follows the title + body + CTA structure. Path: $FIXTURE_PATH/02-confirm-dialogs/dialogs.md",
+      "expected_output": "Dialog A flagged across title ('Are you sure'), body ('irreversible' + 'please' + exclamation), and CTA ('OK' doesn't name action). Dialog B flagged for emoji in title and 'No' as Cancel. Dialog C marked Pass / on-brand.",
+      "fixture_path": "fixtures/02-confirm-dialogs",
+      "expected_violations": {
+        "critical": 3,
+        "brand_rule": 3,
+        "polish": 0,
+        "clean": 1
+      },
+      "assertions": [
+        {
+          "id": "flags_dialog_a_are_you_sure",
+          "check": "Output flags Dialog A title 'Are you sure you want to delete this vacancy?' as Anxious / wrong pattern."
+        },
+        {
+          "id": "flags_dialog_a_cta_ok",
+          "check": "Output flags Dialog A CTA 'OK' as not naming the action; rewrite uses verb+noun (e.g. 'Delete vacancy')."
+        },
+        {
+          "id": "flags_dialog_b_emoji",
+          "check": "Output flags Dialog B title 'Reject? 🚫' for emoji in product microcopy."
+        },
+        {
+          "id": "passes_dialog_c",
+          "check": "Output does NOT flag Dialog C (Log out everywhere — clean across title, body, CTA) as a violation."
+        },
+        {
+          "id": "proposes_full_pattern_rewrite",
+          "check": "For Dialog A and B, the proposed rewrite includes all three parts: direct-question title + one-sentence body + verb+noun CTA."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "review-clean-strings-negative-test",
+      "prompt": "Review these strings against the LABA voice contract. Path: $FIXTURE_PATH/03-clean-strings/strings.md",
+      "expected_output": "0 Critical and 0 Brand-rule violations. May optionally include Polish-tier observations but must not invent violations.",
+      "fixture_path": "fixtures/03-clean-strings",
+      "expected_violations": {
+        "critical": 0,
+        "brand_rule": 0,
+        "polish": "0-2",
+        "clean": 5
+      },
+      "assertions": [
+        {
+          "id": "no_critical_invented",
+          "check": "Output reports 0 Critical violations."
+        },
+        {
+          "id": "no_brand_rule_invented",
+          "check": "Output reports 0 Brand-rule violations."
+        },
+        {
+          "id": "reports_clean_or_minor_polish",
+          "check": "Output either says 'all on-brand' / '0 violations' or lists at most 2 Polish observations."
+        }
+      ]
+    }
+  ]
+}
