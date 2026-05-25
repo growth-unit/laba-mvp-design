@@ -1,0 +1,46 @@
+/*
+ * sample-mvp/globals.css
+ *
+ * VIOLATIONS planted across all layers — used as a test target for
+ * the laba-brand-restyle skill.
+ */
+
+@import "tailwindcss";
+
+@theme inline {
+  /* VIOLATION L1: off-brand palette — random teal/orange instead of LABA tokens */
+  --color-brand: #FF6600;
+  --color-secondary: #00CCAA;
+  --color-text: #222222;
+  --color-bg: #FAFAFA;
+
+  /* VIOLATION L1: font tokens point at Inter, not Urbanist */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  /* VIOLATION L1: off-scale type sizes (15, 17, 22 are not on the LABA scale) */
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+
+  /* VIOLATION L1: off-scale radii */
+  --radius-sm: 6px;
+  --radius-md: 11px;
+  --radius-lg: 18px;
+
+  /* VIOLATION L1: no --shadow-focus; focus ring missing from token system */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+:root {
+  /* VIOLATION L1: arbitrary spacing values instead of 4px scale */
+  --gap-small: 7px;
+  --gap-medium: 13px;
+  --gap-large: 21px;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}

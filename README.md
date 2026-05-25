@@ -6,13 +6,14 @@ A personalized fork of Anthropic's stock `design` plugin, tuned to the canonical
 
 ## What's in this plugin
 
-Five skills with the `laba-*` prefix — they coexist with the stock Anthropic `design` plugin (no name conflicts):
+Six skills with the `laba-*` prefix — they coexist with the stock Anthropic `design` plugin (no name conflicts):
 
 | Skill | What it does |
 |---|---|
 | `/laba-critique` | Reviews a Laba product screen against the Brand Book, returns Severity → Cited rule → Fix |
 | `/laba-ux-copy` | Writes/reviews UX copy in canonical Laba voice with full DO/DON'T fewshot from Brand Book § Voice baked in |
-| `/laba-design-system` | DS watchdog — catches inline hex, magic spacing, custom radii, italic Urbanist, mixed icon sets, undocumented tokens |
+| `/laba-design-system` | DS watchdog (read-only) — catches inline hex, magic spacing, custom radii, italic Urbanist, mixed icon sets, undocumented tokens |
+| `/laba-brand-restyle` | **NEW in v0.3** · Apply counterpart to `laba-design-system` — audits AND auto-fixes brand violations in a Next.js + Tailwind v4 + shadcn/ui codebase. Four ordered layers (foundations → primitives → patterns → polish), per-layer user confirmation, one git commit per layer. Self-contained with bundled `references/brand-book-quickref.md` synced to canonical Brand Book v1.4. |
 | `/laba-handoff` | Generates buildable dev specs referencing `tailwind.config.ts` / `globals.css` tokens, with mandatory `prefers-reduced-motion` block |
 | `/laba-data-viz` | Designs/builds dashboard charts in canonical Laba style — 3 canonical types (dense bars + rect tooltip, dense bars + vertical line + lime pill, pill bars + hatch + ink tooltip) with Recharts code patterns |
 
@@ -105,7 +106,15 @@ When the underlying brand contract changes, **the skills must be updated to matc
 
 ## Status
 
-Built **2026-05-16**. Current version: **v0.2.0** (added `/laba-data-viz`).
+Built **2026-05-16**. Current version: **v0.3.0** (added `/laba-brand-restyle`).
+
+v0.3 (apply counterpart to laba-design-system):
+- New `/laba-brand-restyle` skill — first **write-capable** Laba skill. Takes a Next.js + Tailwind v4 + shadcn/ui codebase, audits against Brand Book v1.4, applies fixes in four ordered layers (foundations / primitives / patterns / polish) with per-layer user confirmation and one git commit per layer.
+- Bundles `references/brand-book-quickref.md` (distilled tokens + forbidden patterns), `references/restyle-recipes.md` (25+ wrong→right code transformations), `references/stack-assumptions.md` (file-location heuristics for stack detection).
+- Includes `evals/fixtures/sample-mvp/` — minimal Next.js synthetic with 14+ planted violations across all four layers, for self-test before invocation on real projects.
+- Tested via eval harness: 22/22 assertions passed (100% pass rate, +12 pp vs baseline without skill).
+
+v0.2 (data-viz canonical patterns):
 
 v0.1 (initial release):
 - 4 skills (HIGHEST + HIGH priority — critique, ux-copy, design-system, handoff)

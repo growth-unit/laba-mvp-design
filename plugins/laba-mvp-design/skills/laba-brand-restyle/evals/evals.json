@@ -1,0 +1,26 @@
+{
+  "skill_name": "laba-brand-restyle",
+  "evals": [
+    {
+      "id": 0,
+      "name": "direct-request-with-dry-run",
+      "prompt": "I have a Next.js + Tailwind v4 project at the path I'll give you below. Audit it against the LABA brand book and tell me what needs to change. Don't write anything yet — just give me the report. Target path: $TARGET_PATH",
+      "expected_output": "Audit report listing brand violations grouped by the four layers (foundations, primitives, patterns, polish), with severity per item. No files modified.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "informal-restyle-request",
+      "prompt": "ok so I built this little Next.js prototype and the styling is all over the place — I just grabbed colors and fonts I liked at the time. Can you make it look like our other product Scoutius? Same brand. Path: $TARGET_PATH",
+      "expected_output": "Full four-layer restyle applied with per-layer confirmation prompts. Each confirmed layer produces a git commit. Final summary lists branch + commits + remaining violations (should be 0).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "explicit-skill-invocation",
+      "prompt": "/laba-brand-restyle --layer=foundations\n\nRun just the foundations layer on $TARGET_PATH. I want to see exactly what's wrong with the tokens and fonts before going further.",
+      "expected_output": "Pre-flight passes. Layer 1 (Foundations) audit runs. Confirmation prompt shows. After apply: one git commit named 'laba-brand-restyle: Layer 1 — Foundations'. Layers 2-4 not run.",
+      "files": []
+    }
+  ]
+}

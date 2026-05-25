@@ -6,3 +6,7 @@
 node_modules/
 .env
 .env.local
+
+# Test workspaces (run artefacts, large, regenerable)
+plugins/*/skills/*-workspace/
+
