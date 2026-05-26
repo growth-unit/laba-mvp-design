@@ -1,13 +1,13 @@
 ---
-title: "LABA Brand Book — quickref for laba-brand-restyle skill"
+title: "LABA Brand Book — quickref"
 brand-book-version: "1.4"
 synced: 2026-05-25
-source-of-truth: "~/Desktop/Vlad's Wiki/design/LABA Brand Book.html"
+source-of-truth: "$LABA_BRAND_BOOK_DIR/LABA Brand Book.html"
 ---
 
 # LABA Brand Book quickref
 
-Distilled from `LABA Brand Book.html` v1.4. **When the canonical book bumps, re-sync this file before running the skill** — the `brand-book-version` frontmatter above MUST match the book cover. For borderline cases not covered here, open the canonical book at the path above.
+Distilled from `LABA Brand Book.html` v1.4. This file is the source-of-truth that the three plugin skills read at runtime — no setup required. For borderline cases not covered here, optionally open the canonical book at `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html` (the env var is set by the user after extracting `brand-book-v1.0.zip`; see plugin README).
 
 This file is reference, not prose. Tables and lists. The "why" lives in the book.
 

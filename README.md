@@ -2,18 +2,9 @@
 
 **LABA MVP Design** — brand-aware Claude Code plugin for the LABA family of MVP products (Scoutius ATS, Researchius, and future siblings).
 
-Three focused skills calibrated to the canonical LABA Brand Book v1.4: calm-tech identity, monochrome + accent palette, Urbanist typography, strict 60-30-10-1 accent rule, English-only voice (Direct · Calm · Precise · Friendly).
+Three focused skills calibrated to the canonical LABA Brand Book: calm-tech identity, monochrome + accent palette, Urbanist typography, strict 60-30-10-1 accent rule, English-only voice (Direct · Calm · Precise · Friendly).
 
-> ## ⚠️ v1.0.0 — BREAKING release
->
-> v1.0.0 drops three skills that existed in v0.3 (`/laba-critique`, `/laba-handoff`, `/laba-data-viz`) and tightens the remaining three around a single shared `brand-book-quickref.md` (Brand Book v1.4 lockstep).
->
-> **Migration:**
-> - `/laba-critique` (visual critique of a screen) → use `/laba-design-system` on the underlying code instead; for raw screenshot critique, ask Claude directly with the Brand Book HTML open.
-> - `/laba-handoff` (dev specs from a design) → `/laba-brand-restyle` now applies changes directly to a Next.js + Tailwind v4 + shadcn/ui codebase; dev specs are no longer the workflow.
-> - `/laba-data-viz` (chart patterns) → chart rules absorbed into `/laba-brand-restyle` polish layer (Recharts theme, anti-patterns, even-tick intervals, `var(--accent)` cascade).
->
-> Old skills are recoverable from git history: `git log -- plugins/laba-mvp-design/skills/laba-critique/`.
+---
 
 ## What's in this plugin
 
@@ -21,9 +12,11 @@ Three skills with the `laba-*` prefix — they coexist with the stock Anthropic 
 
 | Skill | Mode | What it does |
 |---|---|---|
-| `/laba-design-system` | read-only | Audit any TSX/CSS/Tailwind code against Brand Book v1.4. Returns a structured report with severity (Critical · Brand-rule · Polish) and verbatim §-citations. Mode B also writes component documentation against a strict template. Never edits files. |
+| `/laba-design-system` | read-only | Audit any TSX/CSS/Tailwind code against the LABA Brand Book. Returns a structured report with severity (Critical · Brand-rule · Polish) and verbatim §-citations. Mode B also writes component documentation against a strict template. Never edits files. |
 | `/laba-brand-restyle` | write | Audit + apply brand contract on a whole Next.js + Tailwind v4 + shadcn/ui codebase. Four ordered layers (foundations → primitives → patterns → polish), per-layer user confirmation, one git commit per layer. Recoverable layer-by-layer via `git revert`. |
 | `/laba-ux-copy` | advisor | Write/review microcopy in canonical LABA voice (Direct · Calm · Precise · Friendly; never Anxious · Apologetic · Corporate · Playful). Strips "sorry", "please", "successfully", "try again later", "Are you sure", emoji, exclamation marks. English-only. |
+
+---
 
 ## Why this exists
 
@@ -34,7 +27,9 @@ The stock Anthropic `design` plugin returns generic feedback ("improve hierarchy
 - **Block known anti-patterns** — italic Urbanist, off-scale radii, mixed icon families, Unicode glyphs as UI, accent as status color.
 - **Speak in our voice** — no "sorry", no "please try again later", no emoji in microcopy.
 
-All three share a single source-of-truth file: `laba-brand-restyle/references/brand-book-quickref.md`. When the canonical Brand Book bumps, this one file is re-synced and the three skills stay in lockstep (Brand Book §12.5 governance).
+All three skills share a single source-of-truth file: `laba-brand-restyle/references/brand-book-quickref.md`. The skills are **fully functional out of the box** — no configuration required for ~95% of operations.
+
+---
 
 ## How to install (for teammates)
 
@@ -66,13 +61,74 @@ ln -s ~/projects/laba-mvp-design ~/.claude/plugins/marketplaces/laba-mvp-design-
 
 ### Verifying installation
 
-Type `/laba` in any Claude Code chat — autocompletion should show exactly **3 skills**. If you see 6, you have an old version cached — restart Claude Code.
+Type `/laba` in any Claude Code chat — autocompletion should show exactly **3 skills**. If it doesn't, restart Claude Code.
 
-### Upgrading from v0.3 to v1.0
+---
 
-1. Update the plugin in Claude Code (Customize → Plugins → laba-mvp-design → Update).
-2. The three dropped skills (`/laba-critique`, `/laba-handoff`, `/laba-data-viz`) will disappear from autocomplete.
-3. Adjust any workflows that depended on them — see Migration table at the top.
+> [!CAUTION]
+> # ⚠️ OPTIONAL DEEP-REFERENCE SETUP — READ THIS BEFORE FIRST USE ⚠️
+>
+> ### The plugin works out of the box. This section is only if you want deep lookups.
+>
+> For ~95% of operations the three skills work without any setup — the distilled `brand-book-quickref.md` is bundled inside the plugin and covers every common token, doctrine, and forbidden pattern.
+>
+> For the remaining 5% — when an auditor wants to quote a specific §-section verbatim, or `/laba-brand-restyle` wants to `@import` the canonical `tokens.css` directly into a target's CSS pipeline — you need the canonical Brand Book files locally on your machine.
+>
+> ## 🔴 Steps (do once, after install)
+>
+> ### 1. Download `brand-book-v1.0.zip` from this repo
+>
+> Either click on `brand-book-v1.0.zip` in the file list above (GitHub web), or:
+>
+> ```bash
+> curl -L -o brand-book-v1.0.zip \
+>   https://github.com/growth-unit/laba-mvp-design/raw/main/brand-book-v1.0.zip
+> ```
+>
+> ### 2. Extract to a folder YOU choose
+>
+> 🔴 **THIS IS THE PATH YOU CONTROL.** Pick anywhere on your machine — Documents, a dedicated brand folder, wherever. Example:
+>
+> ```bash
+> unzip brand-book-v1.0.zip -d ~/Documents/
+> # creates ~/Documents/brand-book-bundle/
+> ```
+>
+> Inside the extracted folder you'll see:
+> - `LABA Brand Book.html` — full canonical document
+> - `tokens.css` — machine-readable CSS variables
+> - `README.txt` — bundle notes
+>
+> ### 3. 🔴 Set the env var `LABA_BRAND_BOOK_DIR` pointing at YOUR path
+>
+> **This is the line that tells the plugin where you put the files.** Replace the example path with your actual extraction path:
+>
+> ```bash
+> # zsh (macOS default)
+> echo 'export LABA_BRAND_BOOK_DIR="/Users/YOU/Documents/brand-book-bundle"' >> ~/.zshrc
+> source ~/.zshrc
+>
+> # bash
+> echo 'export LABA_BRAND_BOOK_DIR="/Users/YOU/Documents/brand-book-bundle"' >> ~/.bashrc
+> source ~/.bashrc
+> ```
+>
+> ### 4. Restart Claude Code
+>
+> So the env var is picked up by the skill runtime.
+>
+> ### 5. Verify
+>
+> Run any skill — at startup it will announce one of:
+>
+> - `"Canonical Brand Book available at $LABA_BRAND_BOOK_DIR. Deep §-lookups enabled."` ✅
+> - `"Canonical Brand Book not available (LABA_BRAND_BOOK_DIR unset). Proceeding with bundled quickref."` ⚠️ (this is fine for 95% of work; you only miss the 5% deep-lookup features)
+>
+> ## What happens if you skip this section
+>
+> Nothing breaks. The skills run on the bundled quickref. The only feature you lose is verbatim §-section lookup from the full HTML — which matters only for edge cases like "what does §11.5 say literally about icon families?". The audit / apply / voice contracts themselves are bundled in the plugin and need no configuration.
+
+---
 
 ## Stock `design` plugin — coexistence
 
@@ -80,12 +136,15 @@ Keep Anthropic's stock `design` plugin enabled. Our skills have different names 
 
 Use stock `/design-critique` when reviewing a **non-LABA** surface (someone else's portfolio, generic design help). Use the `laba-*` skills when the surface belongs to a LABA family product.
 
+---
+
 ## Project structure
 
 ```
 laba-mvp-design/
 ├── .claude-plugin/
 │   └── marketplace.json              # marketplace manifest
+├── brand-book-v1.0.zip               # ◄── optional download; see config section above
 ├── plugins/
 │   └── laba-mvp-design/
 │       ├── .claude-plugin/
@@ -107,33 +166,15 @@ laba-mvp-design/
 └── .gitignore
 ```
 
+---
+
 ## Brand contract reference
 
-The canonical Brand Book lives at `~/Desktop/Vlad's Wiki/design/LABA Brand Book.html` (v1.4, internal). The plugin bundles a distilled `brand-book-quickref.md` at `laba-brand-restyle/references/` — all three skills `Read` it at runtime as the single source-of-truth (Variant C architecture: master + readers).
+The source-of-truth for all three skills is the bundled `brand-book-quickref.md` at `plugins/laba-mvp-design/skills/laba-brand-restyle/references/`. It's distilled from the canonical Brand Book HTML and contains every token, doctrine, and forbidden pattern the skills enforce.
 
-When the canonical book bumps, re-sync the quickref's `brand-book-version` field — the three skills will refuse to run if the version drifts (lockstep enforcement per Brand Book §12.5).
+When the canonical book bumps (e.g. new §-section added, new token introduced), the quickref is re-synced and the three skills stay in lockstep automatically — they share one master file at runtime via the Variant C architecture.
 
-## Changelog
-
-### v1.0.0 — 2026-05-25 · **BREAKING**
-
-- **Removed:** `/laba-critique`, `/laba-handoff`, `/laba-data-viz`. Their functionality is absorbed by the three remaining skills (see Migration table at top).
-- **Refactored:** `/laba-design-system` rewritten for Brand Book v1.4 + `references/` architecture. Read-only contract made explicit (never edits code). New `audit-rules.md` (28 rules across 5 layers with grep patterns + severity + citations) and `component-doc-template.md` (Mode B). Eval harness: 21 assertions across 3 fixtures, +9.5pp vs baseline.
-- **Refactored:** `/laba-ux-copy` rewritten for Brand Book v1.4 + `references/` architecture. Stale "Phase 1.5 cleanup" narrative removed. New `voice-fewshot.md` (24 DO + 19 DON'T rows + per-word "why banned" rationale) and `pattern-library.md` (8 per-situation templates with adjacent-pattern disambig). Eval harness: 16 assertions across 3 fixtures, +6.25pp vs baseline.
-- **Unchanged:** `/laba-brand-restyle` (v0.3.0 release stands; the master `brand-book-quickref.md` it owns now also serves as SSOT for the two other skills).
-- **Architecture:** All three skills now share a single `brand-book-quickref.md` master at `laba-brand-restyle/references/`. One file = one drift point when Brand Book v1.5 ships.
-
-### v0.3 (2026-05-25 · pre-1.0)
-
-- Added `/laba-brand-restyle` — first write-capable LABA skill. Audits + applies brand contract on Next.js + Tailwind v4 + shadcn/ui projects. Four-layer workflow with per-layer commits. 22/22 eval assertions (+12pp vs baseline).
-
-### v0.2 (2026-05-19)
-
-- Added `/laba-data-viz` (3 canonical chart types with Recharts patterns). _Removed in v1.0._
-
-### v0.1 (2026-05-16)
-
-- Initial 4 skills (`/laba-critique`, `/laba-ux-copy`, `/laba-design-system`, `/laba-handoff`). Three of these were removed in v1.0; only `/laba-ux-copy` and `/laba-design-system` survive (rewritten).
+---
 
 ## License
 

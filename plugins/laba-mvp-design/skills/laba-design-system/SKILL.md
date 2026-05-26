@@ -52,10 +52,10 @@ The rule set lives in two layers:
    - `references/audit-rules.md` — audit-specific framing: file globs to scan, grep patterns per rule, what each violation looks like in code, how to phrase the citation. Read this when running Mode A.
    - `references/component-doc-template.md` — the strict structure for component documentation, with required Brand Book reference points. Read this when running Mode B.
 
-3. **Canonical Brand Book HTML** (for borderline cases not covered above):
-   `~/Desktop/Vlad's Wiki/design/LABA Brand Book.html` — read sparingly, only when the user asks a question that quickref + audit-rules don't answer.
+3. **Canonical Brand Book HTML** — **OPTIONAL**, for borderline cases not covered above:
+   `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html` — read sparingly, only when the user asks a question that quickref + audit-rules don't answer. `$LABA_BRAND_BOOK_DIR` is an environment variable the user sets after extracting `brand-book-v1.0.zip` (see plugin README). If unset, fall back to quickref-only and surface a one-line note about how to enable canonical lookup.
 
-The frontmatter `brand-book-version: "1.4"` MUST match the version on the canonical book cover. If it diverges, refuse with: "Brand Book quickref is out of lockstep with canonical v1.X — please re-sync the quickref before running this audit."
+The frontmatter `brand-book-version: "1.4"` MUST match the version on the canonical book cover. If `$LABA_BRAND_BOOK_DIR` is set and the versions diverge, refuse with: "Brand Book quickref is out of lockstep with canonical v1.X — please re-sync the quickref before running this audit." If `$LABA_BRAND_BOOK_DIR` is unset, skip the version check and proceed with the bundled quickref.
 
 ---
 

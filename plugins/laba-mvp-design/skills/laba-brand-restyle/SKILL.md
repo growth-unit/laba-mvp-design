@@ -26,7 +26,9 @@ The LABA Brand Book is the source of truth. You are its hands.
 
 ## 1 · What this skill does (and doesn't)
 
-The Brand Book v1.4 lives at `~/Desktop/Vlad's Wiki/design/LABA Brand Book.html` and `~/Desktop/Vlad's Wiki/design/tokens.css`. It defines colors, typography, spacing, radii, shadows, motion, the surface model, the tenant accent cascade, primitives, domain patterns, data-viz rules, decorative system, and governance. This skill applies that contract to a real codebase.
+The bundled `references/brand-book-quickref.md` is the source-of-truth for normal operations — it defines colors, typography, spacing, radii, shadows, motion, the surface model, the tenant accent cascade, primitive contracts, and the forbidden-pattern checklist. It works out of the box without any user configuration.
+
+For deep edge cases where the user invokes a Brand Book section by name (e.g. "what does §11.5 say verbatim?"), the optional canonical HTML lives at `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html`. `$LABA_BRAND_BOOK_DIR` is an environment variable the user sets after extracting `brand-book-v1.0.zip` (see the plugin README). If the env var is unset, fall back to quickref-only and surface a one-line note to the user about how to enable canonical lookup.
 
 **Does:**
 - Audit a frontend against the Brand Book contract (read-only first).
@@ -37,10 +39,10 @@ The Brand Book v1.4 lives at `~/Desktop/Vlad's Wiki/design/LABA Brand Book.html`
 **Does NOT:**
 - Change routes, data models, business logic, or product behaviour. The skill is visual-contract only.
 - Refactor architecture, rename components, restructure folders.
-- Operate on non-Next.js stacks in v1 (Vue, Svelte, plain HTML, native mobile, server-rendered templates — refuse with explanation).
+- Operate on non-Next.js stacks (Vue, Svelte, plain HTML, native mobile, server-rendered templates — refuse with explanation).
 - Write copy or change product strings (delegate to `/laba-ux-copy`).
-- Audit Figma mockups (delegate to `/laba-critique`).
-- Document new components (delegate to `/laba-design-system`).
+- Audit Figma mockups or screenshots (use generic Claude vision with the canonical HTML open, or use `/laba-design-system` audit on the underlying code).
+- Document new components (delegate to `/laba-design-system` Mode B).
 
 The sibling skill `/laba-design-system` is the **read-only audit** version of this work. When a user only wants a violations report (no changes), point them there. When they want fixes applied, use this skill.
 
@@ -65,11 +67,11 @@ Default behaviour with no flags: full four-layer restyle, per-layer confirmation
 
 ## 3 · Authoritative sources (read in this order)
 
-1. **`references/brand-book-quickref.md`** (bundled here). Read FIRST, at the start of every audit. It's the distilled contract — every token, every doctrine, every forbidden pattern. Use it for 95% of decisions.
-2. **`~/Desktop/Vlad's Wiki/design/LABA Brand Book.html`** — the canonical contract. Read only for borderline cases the quickref doesn't cover, or when the user invokes a Brand Book section by name (e.g., "what does §11.5 say about icon families?").
-3. **`~/Desktop/Vlad's Wiki/design/tokens.css`** — machine-readable companion. May be `@import`-ed wholesale into a target's CSS pipeline as the foundations-layer fix when the existing globals.css token block is too far gone to patch incrementally.
+1. **`references/brand-book-quickref.md`** (bundled here). Read FIRST, at the start of every audit. It's the distilled contract — every token, every doctrine, every forbidden pattern. Use it for 95% of decisions. **No configuration required.**
+2. **`$LABA_BRAND_BOOK_DIR/LABA Brand Book.html`** — the canonical contract. **OPTIONAL.** Read only for borderline cases the quickref doesn't cover, or when the user invokes a Brand Book section by name. Available only if the user has extracted `brand-book-v1.0.zip` and set the env var (see plugin README).
+3. **`$LABA_BRAND_BOOK_DIR/tokens.css`** — machine-readable companion. **OPTIONAL.** May be `@import`-ed wholesale into a target's CSS pipeline as the foundations-layer fix when the existing globals.css token block is too far gone to patch incrementally.
 
-**Version check at the start of every run.** Compare your `brand-book-version` frontmatter against the version on the cover of `LABA Brand Book.html`. If they disagree, STOP and announce: "Skill quickref is at v$X; canonical Brand Book is at v$Y. Re-sync the quickref before running — see Brand Book §12.5 for deprecation policy." Do not proceed.
+**Version check at the start of every run.** Compare your `brand-book-version` frontmatter against the version on the cover of `LABA Brand Book.html` **if `$LABA_BRAND_BOOK_DIR` is set**. If they disagree, STOP and announce: "Skill quickref is at v$X; canonical Brand Book is at v$Y. Re-sync the quickref before running — see Brand Book §12.5 for deprecation policy." If `$LABA_BRAND_BOOK_DIR` is unset, skip the version check and proceed with the bundled quickref.
 
 The reason: this skill is a consumer of a contract; if the contract has moved on but the skill hasn't been re-synced, applying old rules creates drift and trust collapses.
 
@@ -83,7 +85,7 @@ Before touching anything, run all five checks. Fail loudly with a clear remedy i
 
 2. **Clean working tree.** Run `git status --porcelain` in the target. If the output is non-empty, refuse: "Working tree has uncommitted changes. Commit or stash before running this skill — every layer produces a commit, and mixing them with unrelated edits is dangerous."
 
-3. **Canonical Brand Book reachable.** Verify both `~/Desktop/Vlad's Wiki/design/LABA Brand Book.html` and `~/Desktop/Vlad's Wiki/design/tokens.css` exist (use `Bash: ls`). If either is missing, refuse: "Canonical Brand Book not found at expected vault path. Skill cannot resolve deep questions. Aborting."
+3. **Canonical Brand Book reachable (optional).** If `$LABA_BRAND_BOOK_DIR` is set, verify both `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html` and `$LABA_BRAND_BOOK_DIR/tokens.css` exist (use `Bash: ls "$LABA_BRAND_BOOK_DIR"`). If the env var is set but files are missing, warn but proceed using quickref-only mode. If `$LABA_BRAND_BOOK_DIR` is not set at all, that's fine — surface a one-line info: "Canonical Brand Book not available (LABA_BRAND_BOOK_DIR unset). Proceeding with bundled quickref. See plugin README for how to enable deep lookups."
 
 4. **Version sync.** As described in §3.
 
@@ -205,8 +207,8 @@ Output to the user: a one-page summary of what changed, with the branch name, th
 This skill handles the visual contract only. Surface other concerns to the right skill rather than expanding scope:
 
 - **Copy / voice issues** noticed during the restyle (typos, off-brand wording, language policy violations) → "Found copy issues outside the visual contract — run `/laba-ux-copy` after this restyle lands."
-- **Figma mockups** the user wants audited → "Use `/laba-critique` for mockup-level review."
-- **New component documentation** the user asks for ("document this Card I just built") → "Use `/laba-design-system` to produce a component doc with Brand Book citations."
+- **Figma mockups or raw screenshots** the user wants audited → "I work on code, not images. Open the Brand Book HTML next to the screenshot and ask Claude vision directly, or run `/laba-design-system` on the implementing code."
+- **New component documentation** the user asks for ("document this Card I just built") → "Use `/laba-design-system` Mode B to produce a component doc with Brand Book citations."
 
 Never run these skills yourself — they're sibling skills, not subroutines. Just point.
 
@@ -220,7 +222,7 @@ For each condition below, STOP, do not write, explain why.
 |---|---|
 | Stack mismatch | "Target stack is $detected. v1 supports Next.js + Tailwind v4 + shadcn/ui only. See `references/stack-assumptions.md` for what's expected." |
 | Dirty working tree | "Working tree has $N uncommitted changes. Commit or stash, then re-run." |
-| Brand Book missing | "Canonical Brand Book not found at `~/Desktop/Vlad's Wiki/design/LABA Brand Book.html`. Re-sync the vault or pass the path explicitly." |
+| Brand Book missing (`$LABA_BRAND_BOOK_DIR` set, files absent) | "Canonical Brand Book not found at the configured `LABA_BRAND_BOOK_DIR`. Re-extract `brand-book-v1.0.zip` to that path, or unset the env var to fall back to the bundled quickref." |
 | Version mismatch | "Quickref v$skill, canonical v$book. Re-sync quickref before running (governance §12.5)." |
 | Edit conflict mid-apply | "File $path changed since audit — re-audit needed. Aborting Layer $N. Branch preserved as-is." |
 | Build broken after polish | (Not a refusal — report the build failure with the failing file, leave the branch for the user to inspect.) |
@@ -231,11 +233,11 @@ The reason for refusing rather than working around: the value of this skill is e
 
 ## 10 · Reference files (read these as needed)
 
-- **`references/brand-book-quickref.md`** — the contract you enforce. Read at the start of every audit.
+- **`references/brand-book-quickref.md`** — the contract you enforce. Read at the start of every audit. **No config needed.**
 - **`references/restyle-recipes.md`** — wrong→right transformations. Read when you need a specific fix pattern.
 - **`references/stack-assumptions.md`** — file-location heuristics. Read during pre-flight stack detection.
-- **`~/Desktop/Vlad's Wiki/design/LABA Brand Book.html`** — canonical contract. Read for borderline cases.
-- **`~/Desktop/Vlad's Wiki/design/tokens.css`** — machine-readable companion. May be `@import`-ed wholesale.
+- **`$LABA_BRAND_BOOK_DIR/LABA Brand Book.html`** — canonical contract. **Optional.** Read for borderline cases. Requires user setup (see plugin README).
+- **`$LABA_BRAND_BOOK_DIR/tokens.css`** — machine-readable companion. **Optional.** May be `@import`-ed wholesale.
 
 ---
 

@@ -5,9 +5,9 @@ brand-book-version: "1.4"
 
 # Stack assumptions
 
-The v1 of `laba-brand-restyle` supports exactly one frontend stack: Next.js + Tailwind v4 + shadcn/ui. This file documents what that means concretely — what files are expected to exist, where, and what shape they should have. Use this during pre-flight stack detection and during apply.
+`laba-brand-restyle` supports exactly one frontend stack: Next.js + Tailwind v4 + shadcn/ui. This file documents what that means concretely — what files are expected to exist, where, and what shape they should have. Use this during pre-flight stack detection and during apply.
 
-The reference implementation for every assumption below is Scoutius at `~/Desktop/scoutius-ats/`. When unsure how something looks in a real on-brand project, open Scoutius and look.
+If the user has a local clone of a known on-brand LABA project (e.g. their own internal reference implementation), they may point at it via the env var `LABA_REFERENCE_PROJECT_DIR`. When unsure how something looks in a real on-brand project, check `$LABA_REFERENCE_PROJECT_DIR` if it's set. If unset (default), rely on the rules in this file alone — no real-world peek needed for normal operation.
 
 ---
 

@@ -92,7 +92,7 @@ When citing the Brand Book, use the exact section reference and a short quoted p
 ✓ "Brand Book §1 Color — 'all color must come from CSS variables; raw hex is allowed only inside `globals.css`.'"
 ✗ "The Brand Book says we shouldn't use hex inline" — too vague, no section reference.
 
-If the quickref has a one-line summary, use that. If not, quote from the canonical HTML at `~/Desktop/Vlad's Wiki/design/LABA Brand Book.html`.
+If the quickref has a one-line summary, use that. If not — and only if `$LABA_BRAND_BOOK_DIR` is set — quote from the canonical HTML at `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html` (optional setup; see plugin README). Without the env var, cite the quickref section only.
 
 ---
 
