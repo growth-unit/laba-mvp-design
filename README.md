@@ -176,6 +176,19 @@ When the canonical book bumps (e.g. new §-section added, new token introduced),
 
 ---
 
+## Changelog
+
+### v1.1.0 — 2026-08-25 · Brand Book v1.5 "Text is ink"
+
+- **Brand Book v1.5 (minor bump per §12.1 — a token value changes).** New §2 *Text colour*: every text node is `--ink`; hierarchy comes from type-scale steps and weight, never from lightening the colour. Floor for any text colour is `--neutral-700`, and only on the 11px eyebrow. `--neutral-500` as text (3.28:1 on white) fails WCAG AA → **[Critical]**. Exempt because they are not text: chart axis ticks, the "—" zero glyph, whole disabled controls.
+- `tokens.css`: `--surface-mute` now resolves to `var(--ink)` (was `var(--neutral-500)`). §8.2 placeholder, §8.3 ghost badge, §8.4 inactive tab, §8.6 dialog description, §9.1 subtitle / lede, §9.2 subtitle, EmptyState message: `--neutral-500/600` → `--ink`; §9.1 eyebrow → `--neutral-700`. The bundle inside `brand-book-v1.0.zip` (legacy file name) is updated — re-download + re-extract to refresh `$LABA_BRAND_BOOK_DIR`.
+- Lockstep update: quickref §2 + §10 (Foundations `[Critical] Grey text`), `restyle-recipes.md` **R1.8 — Grey text** (token-first fix: `--muted-foreground` → `var(--ink)`, then class residue), `audit-rules.md` **F10**, `/laba-design-system` severity ladder.
+- Trigger: the shipped Scoutius *Courses* list rendered subtitles, counts and empty-stage labels in `--neutral-500` — exactly as v1.4 §9.1/§9.2 prescribed — and was hard to read. The *Financial Modeling* screen (all ink, hierarchy intact) was the reference for the fix.
+
+### v1.0.0 — 2026-05-25
+
+- First release of the three-skill plugin (design-system audit · brand-restyle apply · ux-copy voice) on Brand Book v1.4.
+
 ## License
 
 Internal — LABA family products only.

@@ -1,6 +1,6 @@
 ---
 title: "Component documentation template — Mode B output structure"
-brand-book-version: "1.4"
+brand-book-version: "1.5"
 ---
 
 # Component doc template

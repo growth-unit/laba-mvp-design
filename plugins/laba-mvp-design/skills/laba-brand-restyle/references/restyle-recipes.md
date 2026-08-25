@@ -1,6 +1,6 @@
 ---
 title: "Restyle recipes — wrong → right code transformations"
-brand-book-version: "1.4"
+brand-book-version: "1.5"
 ---
 
 # Restyle recipes
@@ -146,6 +146,41 @@ Apply variables to the `<html>` element via `className={`${urbanist.variable} ${
 <div className="transition duration-200">…</div>  {/* --duration-standard */}
 <div className="transition duration-300">…</div>  {/* close to --duration-large 320ms */}
 ```
+
+### R1.8 — Grey text
+
+**Rule:** [Critical] Any text node lighter than `--neutral-700`; `--neutral-600` as text is [Brand-rule]. §2 Text colour (v1.5): "Text is ink. Hierarchy is built from type-scale steps and weight — never from lightening the colour."
+
+**Wrong:**
+```css
+/* globals.css */
+--muted-foreground: #737373;          /* light */
+--muted-foreground: #999999;          /* dark  */
+--surface-mute: var(--neutral-500);   /* pre-v1.5 tokens.css */
+```
+```tsx
+<p className="text-sm text-muted-foreground">33 courses in your scope</p>
+<span className="text-sm text-neutral-500">Laba · Ukraine</span>
+<span className="text-xs text-neutral-500">Applied</span>        {/* stage label under an empty cell */}
+<Input placeholder="Search courses…" className="placeholder:text-neutral-400" />
+<p className="text-base text-ink/60">…</p>
+```
+
+**Right:**
+```css
+/* globals.css — fix the token FIRST; this alone resolves most call sites */
+--muted-foreground: var(--ink);       /* light and dark */
+--surface-mute: var(--ink);           /* v1.5 tokens.css */
+```
+```tsx
+<p className="text-sm text-ink">33 courses in your scope</p>            {/* size unchanged — Small already reads as secondary */}
+<span className="text-sm text-ink">Laba · Ukraine</span>
+<span className="text-xs text-ink">Applied</span>                       {/* same class as under a filled cell */}
+<Input placeholder="Search courses…" className="placeholder:text-ink" />
+<p className="text-base text-ink">…</p>
+```
+
+**Notes:** Order of operations matters — (1) `globals.css`: `--muted-foreground` → `var(--ink)` in both the light and the dark block; (2) then grep the residue: `text-(neutral|gray|zinc|slate|stone)-(300|400|500|600)`, `text-(ink|black)/\d+`, `color:\s*var\(--neutral-(300|400|500|600)\)`. Never change the size or weight while fixing the colour — the grey was doing nothing except hurting contrast (`#8E8E8E` on white = 3.28:1, fails AA). Leave alone: chart axis ticks (`--neutral-500`, §10.3), the "—" zero glyph in an empty pipeline cell (`--neutral-400`), `disabled:opacity-50` on a whole control, and `--neutral-700` on the 11px mono eyebrow. If after the token fix a component *needs* a lighter text tone, that is a Brand Book amendment request (RC.1), not a local override.
 
 ---
 

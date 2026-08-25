@@ -13,7 +13,7 @@ description: >
   does the same audit read-only — use this one when the goal is to fix.
 allowed-tools: Read Write Edit Glob Grep Bash AskUserQuestion
 metadata:
-  brand-book-version: "1.4"
+  brand-book-version: "1.5"
 ---
 
 # laba-brand-restyle — Apply the LABA Brand Book to an MVP frontend
@@ -101,7 +101,7 @@ Run layers in this exact order. Earlier layers establish foundations that later 
 
 | # | Layer | Brand Book sections consumed | What gets rewritten |
 |---|---|---|---|
-| 1 | **Foundations** | §1 Color · §2 Typography · §3 Spacing · §4 Radii & shadows · §5 Motion | `globals.css` tokens; font imports → Urbanist + JetBrains Mono; spacing/radii aligned; focus-shadow at accent 45%; transitions standardised |
+| 1 | **Foundations** | §1 Color · §2 Typography · §3 Spacing · §4 Radii & shadows · §5 Motion | `globals.css` tokens (incl. `--muted-foreground` / `--surface-mute` → `var(--ink)` — §2 Text colour, v1.5); grey text classes → `text-ink`; font imports → Urbanist + JetBrains Mono; spacing/radii aligned; focus-shadow at accent 45%; transitions standardised |
 | 2 | **Primitives** | §8 Button · Input · Textarea · Badge · Tabs · Tooltip · Dialog · Sheet | `src/components/ui/*` reconciled with primitive contracts; `:focus-visible` ring universal; aria-invalid styling standardised |
 | 3 | **Patterns** | §6 Surface model · §7 Tenant accents · §9 Domain patterns | `data-surface` introduced at root layout; `data-tenant-accent` cascade wired at app shell; PageHeader / DashboardCard / FilterPill / EmptyState / RoundIconButton normalised |
 | 4 | **Polish** | §10 Data viz · §11 Decorative system (incl. §11.5 Icon system) | Charts audited (quiet-by-default + even-tick + Y-axis tightening); icon library normalised to lucide-react (Unicode glyphs replaced); hatch utility added; eyebrow metadata standardised |
@@ -165,11 +165,11 @@ Example:
 ```
 laba-brand-restyle: Layer 1 — Foundations
 
-- globals.css: token block replaced with LABA palette (ink, neutral 50–900, semantic + soft, accent).
+- globals.css: token block replaced with LABA palette (ink, neutral 50–900, semantic + soft, accent); --muted-foreground → var(--ink).
 - layout.tsx: font imports swapped to Urbanist + JetBrains Mono.
 - dialog.tsx, sheet.tsx: radius 18 → 16.
 
-Brand Book v1.4 · §1 Color, §2 Typography, §4 Radii & shadows
+Brand Book v1.5 · §1 Color, §2 Typography, §4 Radii & shadows
 ```
 
 Then announce: "Layer N committed as $sha. Moving to Layer N+1."

@@ -1,7 +1,7 @@
 {
   "name": "laba-mvp-design",
-  "description": "LABA MVP Design — three brand-aware skills (design-system audit · brand-restyle apply · ux-copy voice) for LABA family MVP products (Scoutius ATS, Researchius, future siblings). Calm-tech identity, Urbanist typography, monochrome + accent palette, strict 60-30-10-1 accent rule, English-only voice (Direct · Calm · Precise · Friendly). All three skills share a single bundled Brand Book quickref as source-of-truth — no setup required for ~95% of operations.",
-  "version": "1.0.0",
+  "description": "LABA MVP Design — three brand-aware skills (design-system audit · brand-restyle apply · ux-copy voice) for LABA family MVP products (Scoutius ATS, Researchius, future siblings). Calm-tech identity, Urbanist typography, monochrome + accent palette, strict 60-30-10-1 accent rule, \"Text is ink\" rule (Brand Book v1.5 — no grey text; --muted-foreground → ink), English-only voice (Direct · Calm · Precise · Friendly). All three skills share a single bundled Brand Book quickref as source-of-truth — no setup required for ~95% of operations.",
+  "version": "1.1.0",
   "author": {
     "name": "growth-unit",
     "email": "dep-growth@tools.l-a-b-a.com"

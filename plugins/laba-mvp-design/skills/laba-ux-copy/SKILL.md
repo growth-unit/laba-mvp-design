@@ -15,7 +15,7 @@ description: >
   "confirmation dialog", "review this string", "/laba-ux-copy".
 allowed-tools: Read Glob Grep
 metadata:
-  brand-book-version: "1.4"
+  brand-book-version: "1.5"
 ---
 
 # laba-ux-copy — voice contract for LABA microcopy
@@ -98,7 +98,7 @@ The full voice contract lives in:
 3. **Canonical Brand Book HTML** — **OPTIONAL**, for borderline cases:
    `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html` — open §Voice & tone only when quickref + the references above don't answer. `$LABA_BRAND_BOOK_DIR` is an env var the user sets after extracting `brand-book-v1.0.zip` (see plugin README). If unset, fall back to voice-fewshot.md + pattern-library.md only — they cover ~99% of microcopy decisions.
 
-The frontmatter `brand-book-version: "1.4"` MUST match the canonical book cover. If `$LABA_BRAND_BOOK_DIR` is set and the versions divergent, refuse: "Voice references out of lockstep with Brand Book v1.X — re-sync before using this skill." If unset, skip the version check.
+The frontmatter `brand-book-version: "1.5"` MUST match the canonical book cover. If `$LABA_BRAND_BOOK_DIR` is set and the versions divergent, refuse: "Voice references out of lockstep with Brand Book v1.X — re-sync before using this skill." If unset, skip the version check.
 
 ---
 

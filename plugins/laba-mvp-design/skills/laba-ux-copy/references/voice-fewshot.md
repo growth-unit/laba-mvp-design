@@ -1,6 +1,6 @@
 ---
 title: "Voice fewshot — canonical DO/DON'T table"
-brand-book-version: "1.4"
+brand-book-version: "1.5"
 synced: 2026-05-25
 ---
 

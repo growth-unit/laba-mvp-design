@@ -1,6 +1,6 @@
 ---
 title: "Stack assumptions — Next.js + Tailwind v4 + shadcn/ui"
-brand-book-version: "1.4"
+brand-book-version: "1.5"
 ---
 
 # Stack assumptions

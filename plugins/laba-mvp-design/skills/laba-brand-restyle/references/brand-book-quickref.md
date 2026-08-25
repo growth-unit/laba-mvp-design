@@ -1,13 +1,13 @@
 ---
 title: "LABA Brand Book — quickref"
-brand-book-version: "1.4"
-synced: 2026-05-25
+brand-book-version: "1.5"
+synced: 2026-08-25
 source-of-truth: "$LABA_BRAND_BOOK_DIR/LABA Brand Book.html"
 ---
 
 # LABA Brand Book quickref
 
-Distilled from `LABA Brand Book.html` v1.4. This file is the source-of-truth that the three plugin skills read at runtime — no setup required. For borderline cases not covered here, optionally open the canonical book at `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html` (the env var is set by the user after extracting `brand-book-v1.0.zip`; see plugin README).
+Distilled from `LABA Brand Book.html` v1.5. This file is the source-of-truth that the three plugin skills read at runtime — no setup required. For borderline cases not covered here, optionally open the canonical book at `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html` (the env var is set by the user after extracting `brand-book-v1.0.zip`; see plugin README).
 
 This file is reference, not prose. Tables and lists. The "why" lives in the book.
 
@@ -35,6 +35,8 @@ This file is reference, not prose. Tables and lists. The "why" lives in the book
 | `--neutral-700` | `#3A3A3A` |
 | `--neutral-800` | `#2A2A2A` |
 | `--neutral-900` | `#191919` |
+
+**Neutral scale is for borders, fills, ghost bars, disabled fills and chart axis ticks — not for text.** Text colour is `--ink`; the only other text tone is `--neutral-700` on the 11px eyebrow (see §2 Text colour). `--surface-mute` resolves to `var(--ink)` since v1.5.
 
 ### Semantic + soft pairs
 | Token | Hex | Soft | Hex |
@@ -79,6 +81,14 @@ No second display font. No serif body, no script, no decorative face.
 | `--text-6xl` | 60 | 64 | -0.025em |
 
 Body `font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1`.
+
+**Text colour (v1.5 — §2 Text colour):**
+- **Text is ink.** Hierarchy is built from type-scale steps and weight — never from lightening the colour.
+- Every text node — headings, body, subtitles / ledes, dashboard-card subtitles, empty-state messages, list secondary lines, counts, pipeline stage labels (including under empty stages), input placeholders, dialog descriptions, inactive tab triggers — is `--ink` (`text-ink`).
+- Floor for any text colour: `--neutral-700` `#3A3A3A` (11.4:1) — **only** on the mono 11px uppercase eyebrow (§11.2).
+- `--neutral-500` `#8E8E8E` as text = 3.28:1 on white, 2.93:1 on `--bg` → fails WCAG AA → **[Critical]**. `--neutral-600` `#5A5A5A` (6.9:1) as text → passes AA but reads faded, not calm → **[Brand-rule]**.
+- Not text, therefore exempt: chart axis ticks (§10.3, mono 10–11px, `--neutral-500`); the "—" zero glyph in an empty pipeline cell (`--neutral-400`); a whole disabled control at `opacity-50`.
+- shadcn alias: `--muted-foreground` MUST resolve to `var(--ink)` (or `var(--neutral-700)` at most). If it resolves to a grey, that is the systemic root cause of every `text-muted-foreground` violation — fix the token once, not the call sites.
 
 ---
 
@@ -192,6 +202,7 @@ Audit against these in every layer. Severity in `[brackets]`.
 - [Brand-rule] **Off-scale radius** — `rounded-[18px]`, `border-radius: 11px`.
 - [Brand-rule] **Inline shadow** — `boxShadow: "0 4px 12px rgba(0,0,0,0.06)"` instead of `shadow-md` / `var(--shadow-md)`.
 - [Brand-rule] **Custom transition duration** — `duration-[270ms]`, `transition-[280ms]`.
+- [Critical] **Grey text** — any text node lighter than `--neutral-700`: `text-neutral-500` / `-400` / `-300`, `text-gray-*` / `text-zinc-*` / `text-slate-*`, `text-muted-foreground` when `--muted-foreground` resolves to a grey, `color: var(--neutral-500)`, `text-ink/60` / `opacity-*` on text. `text-neutral-600` as text is [Brand-rule]. `text-neutral-700` is allowed on the 11px eyebrow only. (§2 Text colour, v1.5.)
 
 ### Primitives layer
 - [Critical] **Missing focus ring** on interactive primitive — no `:focus-visible` with `--shadow-focus`.
