@@ -36,7 +36,7 @@ This file is reference, not prose. Tables and lists. The "why" lives in the book
 | `--neutral-800` | `#2A2A2A` |
 | `--neutral-900` | `#191919` |
 
-**Neutral scale is for borders, fills, ghost bars, disabled fills and chart axis ticks — not for text.** Text colour is `--ink`; the only other text tone is `--neutral-700` on the 11px eyebrow (see §2 Text colour). `--surface-mute` resolves to `var(--ink)` since v1.5.
+**Neutral scale is for borders, fills, ghost bars, disabled fills and chart axis ticks — not for text.** Text colour is `--ink`; the only other text tone is `--neutral-700` on the 11px eyebrow (see §2 Text colour). `--surface-mute` resolves to `var(--ink)` on the function surface since v1.5 (the brand surface keeps its warm mute `#6F6B62`, permitted only on the 18–20px lede — large text).
 
 ### Semantic + soft pairs
 | Token | Hex | Soft | Hex |
