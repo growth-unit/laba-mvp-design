@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "LABA MVP Design — marketplace for the LABA family MVP design plugin. Hosts three brand-aware design skills (design-system audit, brand-restyle apply, ux-copy voice) for products in the LABA family (Scoutius ATS, Researchius, future siblings).",
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   "plugins": [
     {
       "name": "laba-mvp-design",
       "source": "./plugins/laba-mvp-design",
       "description": "LABA MVP Design — three brand-aware skills enforcing the LABA Brand Book contract. /laba-design-system (read-only audit + component documentation), /laba-brand-restyle (audit + apply on Next.js + TW v4 + shadcn), /laba-ux-copy (voice contract for microcopy). Works out of the box; optional deep-reference setup unlocks verbatim §-section lookups (see README).",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "author": {
         "name": "growth-unit",
         "url": "https://github.com/growth-unit"

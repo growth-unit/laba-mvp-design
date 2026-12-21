@@ -1,6 +1,6 @@
 ---
 title: "Pattern library — per-situation copy templates"
-brand-book-version: "1.6"
+brand-book-version: "1.7"
 ---
 
 # Pattern library
