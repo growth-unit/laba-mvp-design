@@ -178,6 +178,13 @@ When the canonical book bumps (e.g. new §-section added, new token introduced),
 
 ## Changelog
 
+### v1.2.0 — 2026-12-21 · Brand Book v1.6 "Control tiers"
+
+- **Brand Book v1.6 (minor bump per §12.1 — a primitive size value changes).** New §8.0 *Control tiers*: every interactive control is **compact** (32px, 14px / 500 — toolbars, filters, sort, status menus, card-header actions, bulk bars, chips), **regular** (36px, 16px / 500 — the one page action, forms, dialogs, every input) or **hero** (44px — one per surface). **A menu, select list or popover inherits its trigger's tier** and is never louder than it. One tier per bar; no bold control labels (the active state reads by its fill); content outranks its controls; inputs always regular. §8.1 `sm` 28 → 32px with label sizes per size; §8.4 pill-rail tabs and §9.3 filter pills move to the compact tier (filter pill 13px → 14px, back on the type scale).
+- **Lockstep:** quickref §2 control-tier table + §10 checklist; restyle recipes R2.5 (off-tier control), R2.6 (popup louder than its trigger), R2.7 (bold control label); audit rules C1–C3; `/laba-design-system` severity ladder; all `brand-book-version` frontmatter → 1.6. Bundle re-zipped into `brand-book-v1.0.zip` (legacy file name).
+- **Trigger:** in Scoutius a 32px / 14px sort trigger opened a 40px / 16px menu, and card-header actions ("Run again") and a status menu ("Draft") stayed at 16px beside compact toolbars.
+- Also ships the unreleased 1.1.1 row fixes (§6 surface-mute row, §9.1 brand lede, §11.2 eyebrow colour).
+
 ### v1.1.0 — 2026-08-25 · Brand Book v1.5 "Text is ink"
 
 - **Brand Book v1.5 (minor bump per §12.1 — a token value changes).** New §2 *Text colour*: every text node is `--ink`; hierarchy comes from type-scale steps and weight, never from lightening the colour. Floor for any text colour is `--neutral-700`, and only on the 11px eyebrow. `--neutral-500` as text (3.28:1 on white) fails WCAG AA → **[Critical]**. Exempt because they are not text: chart axis ticks, the "—" zero glyph, whole disabled controls.

@@ -1,6 +1,6 @@
 ---
 title: "Restyle recipes — wrong → right code transformations"
-brand-book-version: "1.5"
+brand-book-version: "1.6"
 ---
 
 # Restyle recipes
@@ -247,6 +247,50 @@ Or via CSS (preferred for shadcn primitives that already have a base class):
 ```tsx
 <button aria-label="Close dialog" onClick={onClose}><XIcon /></button>
 ```
+
+### R2.5 — Off-tier control (v1.6)
+
+**Rule:** [Brand-rule] Control height / label size matches no §8.0 tier.
+
+**Wrong:**
+```tsx
+<button className="h-10 rounded-pill px-4 text-base font-semibold">Name (A–Z)</button>  {/* toolbar sort, 40px / 16px bold */}
+```
+
+**Right:**
+```tsx
+<button className="h-8 rounded-pill px-3 text-sm font-medium">Name (A–Z)</button>  {/* compact: 32px / 14px / 500 */}
+<Button className="h-9 text-base">Add candidate</Button>                          {/* the page action: regular 36px / 16px */}
+```
+
+**Notes:** Fix the primitive first (`Button` `sm` → 32px / 14px, `default` 36px / 16px, `lg` 44px), then the ad-hoc pills. Classify each control before resizing: toolbar / filter / sort / status / card-header / bulk bar → compact; the page action, forms, dialogs, inputs → regular; one hero CTA → hero. Never shrink an input below 16px text.
+
+### R2.6 — Popup louder than its trigger (v1.6)
+
+**Rule:** [Brand-rule] Menu / select / popover rows are bigger than the compact trigger that opens them.
+
+**Wrong:**
+```tsx
+const menuItem = "min-h-10 px-3 text-base";          // shared by every menu
+<MenuTrigger className="h-8 text-sm">Sort</MenuTrigger>  // compact trigger → 40px / 16px rows
+```
+
+**Right:**
+```tsx
+const menuItem = { compact: "min-h-8 px-2.5 text-sm", regular: "min-h-9 px-3 text-base" };
+const menuLabel = "px-2.5 py-1.5 text-xs font-semibold";
+<MenuItem className={menuItem.compact}>Newest</MenuItem>
+```
+
+**Notes:** Give the shared row style a tier variant and pick it from the trigger, so one edit fixes every menu. Check indicators stay 16px; the popup radius and padding stay as §8.6 / §4 define.
+
+### R2.7 — Bold control label (v1.6)
+
+**Rule:** [Polish] `font-semibold` / `font-bold` on a control label or its active state.
+
+**Wrong:** `active ? "font-semibold" : ""` on a segment trigger.
+
+**Right:** labels `font-medium` always; the active segment is marked by its fill (`bg-card` thumb + `shadow-sm`).
 
 ---
 
@@ -541,4 +585,4 @@ Where `evenTickInterval(n)` returns: `n ≤ 8` → 0; `n ≤ 16` → 1; `n ≤ 2
 <p className="text-base">…paragraph copy…</p>  {/* or text-sm for table cells */}
 ```
 
-**Notes:** `text-xs` (12px) is allowed for meta, eyebrows, tags. Never for body paragraphs.
+**Notes:** `text-xs` (12px) is allowed for meta, eyebrows, tags. Never for body paragraphs. Control labels and popup rows are exempt — size them by their §8.0 tier (compact 14px), see R2.5 / R2.6.

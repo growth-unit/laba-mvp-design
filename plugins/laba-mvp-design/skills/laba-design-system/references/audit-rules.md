@@ -1,7 +1,7 @@
 ---
 title: "Audit rules — file globs, grep patterns, citations"
-brand-book-version: "1.5"
-synced: 2026-08-25
+brand-book-version: "1.6"
+synced: 2026-12-21
 lockstep-with: "../../laba-brand-restyle/references/brand-book-quickref.md"
 ---
 
@@ -50,6 +50,9 @@ When auditing a single file, infer its scope from the path. When auditing a whol
 | P2 | Two button shapes in one product | Brand-rule | `code` | Grep `rounded-(full\|pill)` AND `rounded-(md\|lg)` in button-like files | §8.1 Buttons · "pill default — pick one shape per product" |
 | P3 | Status badge with full-saturation fill | Brand-rule | `code` | Grep `bg-(success\|warning\|error\|info)\b` (not `*-soft`) | §1.3 Semantic colors · "use soft pairs for fills" |
 | P4 | Icon-only button without `aria-label` | Polish | `code` | Grep `<button[^>]*>\s*<(svg\|[A-Z][a-z]+Icon)\b` and check the same line/block for `aria-label` | §8.1 + a11y baseline |
+| C1 | Off-tier control | Brand-rule | `code`, `primitives` | In class strings that also carry `rounded-pill` / a button variant / `role="tab"`: grep heights `\b(h\|size)-(7\|10\|11\|12)\b` (28 / 40 / 44 / 48px) and label `text-base` on toolbar, filter, sort, status-menu, card-header and bulk-bar controls. Allowed: `h-8`+`text-sm` (compact), `h-9`+`text-base` (regular, page action / form / dialog / input), `h-11` on the one hero CTA, `h-6` (`xs`) in table rows. In `primitives`, the Button `sm` size must be 32px / 14px | §8.0 Control tiers · "every interactive control belongs to exactly one of three density tiers" |
+| C2 | Popup louder than its trigger | Brand-rule | `code`, `primitives` | For each `Menu` / `Select` / `Combobox` / `Popover` list: compare the row class (`min-h-*`, `py-*`, `text-*`) with its trigger's tier. Compact trigger (`h-8` / `size-8` / `text-sm`) + rows with `text-base` or `min-h-10` = violation. Shared row constants (e.g. `menuItem`, `ITEM_CLASS`) that hard-code `text-base min-h-10` and are reused under compact triggers are ONE root violation — list the call sites as its consequence | §8.0 · "everything that opens from a control inherits its tier" |
+| C3 | Bold control label | Polish | `code` | Grep `font-(semibold\|bold)` inside class strings of buttons, tab / segment triggers, pills and their `active` / `data-active` / `aria-pressed` branches | §8.0 · "no bold control labels — the active state reads by its fill" |
 
 ## Rule table — Patterns layer (surface, tenant, domain)
 

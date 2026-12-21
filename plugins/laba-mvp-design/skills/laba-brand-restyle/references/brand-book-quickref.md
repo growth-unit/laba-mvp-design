@@ -1,13 +1,13 @@
 ---
 title: "LABA Brand Book — quickref"
-brand-book-version: "1.5"
-synced: 2026-08-25
+brand-book-version: "1.6"
+synced: 2026-12-21
 source-of-truth: "$LABA_BRAND_BOOK_DIR/LABA Brand Book.html"
 ---
 
 # LABA Brand Book quickref
 
-Distilled from `LABA Brand Book.html` v1.5. This file is the source-of-truth that the three plugin skills read at runtime — no setup required. For borderline cases not covered here, optionally open the canonical book at `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html` (the env var is set by the user after extracting `brand-book-v1.0.zip`; see plugin README).
+Distilled from `LABA Brand Book.html` v1.6. This file is the source-of-truth that the three plugin skills read at runtime — no setup required. For borderline cases not covered here, optionally open the canonical book at `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html` (the env var is set by the user after extracting `brand-book-v1.0.zip`; see plugin README).
 
 This file is reference, not prose. Tables and lists. The "why" lives in the book.
 
@@ -36,7 +36,7 @@ This file is reference, not prose. Tables and lists. The "why" lives in the book
 | `--neutral-800` | `#2A2A2A` |
 | `--neutral-900` | `#191919` |
 
-**Neutral scale is for borders, fills, ghost bars, disabled fills and chart axis ticks — not for text.** Text colour is `--ink`; the only other text tone is `--neutral-700` on the 11px eyebrow (see §2 Text colour). `--surface-mute` resolves to `var(--ink)` since v1.5.
+**Neutral scale is for borders, fills, ghost bars, disabled fills and chart axis ticks — not for text.** Text colour is `--ink`; the only other text tone is `--neutral-700` on the 11px eyebrow (see §2 Text colour). `--surface-mute` resolves to `var(--ink)` on the function surface since v1.5 (the brand surface keeps its warm mute `#6F6B62`, permitted only on the 18–20px lede — large text).
 
 ### Semantic + soft pairs
 | Token | Hex | Soft | Hex |
@@ -89,6 +89,21 @@ Body `font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1`.
 - `--neutral-500` `#8E8E8E` as text = 3.28:1 on white, 2.93:1 on `--bg` → fails WCAG AA → **[Critical]**. `--neutral-600` `#5A5A5A` (6.9:1) as text → passes AA but reads faded, not calm → **[Brand-rule]**.
 - Not text, therefore exempt: chart axis ticks (§10.3, mono 10–11px, `--neutral-500`); the "—" zero glyph in an empty pipeline cell (`--neutral-400`); a whole disabled control at `opacity-50`.
 - shadcn alias: `--muted-foreground` MUST resolve to `var(--ink)` (or `var(--neutral-700)` at most). If it resolves to a grey, that is the systemic root cause of every `text-muted-foreground` violation — fix the token once, not the call sites.
+
+**Control tiers (v1.6 — §8.0):** every interactive control is in exactly one tier, and anything that opens from it (menu, select list, combobox list, popover of options) inherits that tier — a popup is never louder than its trigger.
+
+| Tier | Control | Label | Popup rows | Popup group label | Use for |
+|---|---|---|---|---|---|
+| Compact | 32px, icon 16 | 14px (`text-sm`), weight 500 | 32px, 14px, weight 400 | 12px (`text-xs`), 600 | toolbars, filter bars, segmented switches / pill-rail tabs, sort & filter triggers, status menus, card-header actions, bulk-action bars, chips, their icon buttons |
+| Regular | 36px, icon 16 | 16px (`text-base`), weight 500 | 36px, 16px, weight 400 | 12px, 600 | the one page action per screen (end of its bar), form controls & actions, dialog / sheet actions, **every text input** |
+| Hero | 44px, icon 18 | 16px, weight 600 | — | — | one hero CTA per surface (product home hero, login, signup) |
+
+- One tier per bar; the page action (regular) is the only exception and sits at the end.
+- No bold control labels — the active segment / tab / pill reads by fill (§8.4). Counts in a control: label size, tabular figures.
+- Content outranks controls: a card title (18px) > its compact header actions; a page H1 > the page action.
+- Inputs are always regular (16px text avoids mobile-Safari zoom on focus), also inside compact toolbars.
+- Control labels and popup rows are not body text — the "body 16px" rule does not apply to them; their size is the tier's.
+- Button sizes: `xs` 24/12 (table rows only) · `sm` 32/14 = compact (v1.6, was 28) · `default` 36/16 = regular · `lg` 44/16 = hero. §9.3 filter pill: 32px, 14px/500 (was 13px, off-scale).
 
 ---
 
@@ -209,6 +224,9 @@ Audit against these in every layer. Severity in `[brackets]`.
 - [Brand-rule] **Two button shapes in one product** — pill AND rounded rect.
 - [Brand-rule] **Status badges using full-saturation fills** instead of `*-soft` pairs.
 - [Polish] **Icon-only button without `aria-label`**.
+- [Brand-rule] **Off-tier control** — a control whose height / label size matches no §8.0 tier (e.g. 40px with a 16px label in a toolbar; 28px `sm`), or a toolbar control sized like a page action.
+- [Brand-rule] **Popup louder than its trigger** — a compact trigger (32px / 14px) opening 40px / 16px menu, select or popover rows.
+- [Polish] **Bold control label** — `font-semibold` / `font-bold` on a compact or regular control label or its active state.
 
 ### Patterns layer
 - [Critical] **Component-level accent branching** — `if (tenant === "edu") return <BlueButton/>` (should be `data-tenant-accent` cascade).
@@ -233,7 +251,7 @@ Audit against these in every layer. Severity in `[brackets]`.
 - [Critical] **New token added without Brand Book amendment** — `--accent-soft`, `--ink-50` invented locally.
 - [Brand-rule] **Duplicate components** — `Button` + `Btn` + `IconButton` + `IconBtn`.
 - [Polish] **Heading 60px inside a product screen** (reserved for marketing hero).
-- [Polish] **Body text < 16px** (never shrink for density).
+- [Polish] **Body text < 16px** (never shrink for density). Control labels and popup rows are exempt — their size comes from the §8.0 tier.
 
 ---
 
