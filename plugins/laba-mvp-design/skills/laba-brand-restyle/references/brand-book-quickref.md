@@ -1,13 +1,13 @@
 ---
 title: "LABA Brand Book — quickref"
-brand-book-version: "1.6"
+brand-book-version: "1.7"
 synced: 2026-12-21
 source-of-truth: "$LABA_BRAND_BOOK_DIR/LABA Brand Book.html"
 ---
 
 # LABA Brand Book quickref
 
-Distilled from `LABA Brand Book.html` v1.6. This file is the source-of-truth that the three plugin skills read at runtime — no setup required. For borderline cases not covered here, optionally open the canonical book at `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html` (the env var is set by the user after extracting `brand-book-v1.0.zip`; see plugin README).
+Distilled from `LABA Brand Book.html` v1.7. This file is the source-of-truth that the three plugin skills read at runtime — no setup required. For borderline cases not covered here, optionally open the canonical book at `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html` (the env var is set by the user after extracting `brand-book-v1.0.zip`; see plugin README).
 
 This file is reference, not prose. Tables and lists. The "why" lives in the book.
 
@@ -36,7 +36,7 @@ This file is reference, not prose. Tables and lists. The "why" lives in the book
 | `--neutral-800` | `#2A2A2A` |
 | `--neutral-900` | `#191919` |
 
-**Neutral scale is for borders, fills, ghost bars, disabled fills and chart axis ticks — not for text.** Text colour is `--ink`; the only other text tone is `--neutral-700` on the 11px eyebrow (see §2 Text colour). `--surface-mute` resolves to `var(--ink)` on the function surface since v1.5 (the brand surface keeps its warm mute `#6F6B62`, permitted only on the 18–20px lede — large text).
+**Neutral scale is for borders, fills, ghost bars, disabled fills and chart axis ticks — not for text.** Text colour is `--ink`; the only other text tones are `--neutral-700` on the 11px eyebrow and `--surface-placeholder` for hint text (see §2 Text colour). `--surface-mute` resolves to `var(--ink)` on the function surface since v1.5 (the brand surface keeps its warm mute `#6F6B62`, permitted only on the 18–20px lede — large text).
 
 ### Semantic + soft pairs
 | Token | Hex | Soft | Hex |
@@ -51,6 +51,7 @@ This file is reference, not prose. Tables and lists. The "why" lives in the book
 |---|---|---|
 | (no attribute) — **lime, default** | `#C1FC02` | `0 0 0 3px rgba(193, 252, 2, 0.45)` |
 | `[data-tenant-accent="blue"]` | `#9DD3F1` | `0 0 0 3px rgba(157, 211, 241, 0.45)` |
+| `[data-tenant-accent="violet"]` (v1.7, Partner Search) | `#BAA6F2` | `0 0 0 3px rgba(186, 166, 242, 0.45)` |
 | `[data-tenant-accent="coral"]` | `#FD6701` | `0 0 0 3px rgba(253, 103, 1, 0.45)` |
 | `[data-tenant-accent="amber"]` | `#FDC101` | `0 0 0 3px rgba(253, 193, 1, 0.45)` |
 
@@ -84,7 +85,8 @@ Body `font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1`.
 
 **Text colour (v1.5 — §2 Text colour):**
 - **Text is ink.** Hierarchy is built from type-scale steps and weight — never from lightening the colour.
-- Every text node — headings, body, subtitles / ledes, dashboard-card subtitles, empty-state messages, list secondary lines, counts, pipeline stage labels (including under empty stages), input placeholders, dialog descriptions, inactive tab triggers — is `--ink` (`text-ink`).
+- Every text node — headings, body, subtitles / ledes, dashboard-card subtitles, list secondary lines, counts, pipeline stage labels (including under empty stages), dialog descriptions, inactive tab triggers — is `--ink` (`text-ink`).
+- **Hint text — the one exception (v1.7).** Text standing in for content that is not there yet uses `--surface-placeholder` `#6B6B6B` (dark `#8C8C8C`; 5.3:1 on white, 4.8:1 on `--bg` — AA). Exactly two places: input / textarea placeholders (§8.2) and the EmptyState title + message (§9.2). Products alias it (Scoutius: `--placeholder` → `text-placeholder`, `placeholder:text-placeholder`). Everything else stays ink — an "Add email" CTA, a "No name" fallback, errors, secondary lines, counts. Hint text elsewhere → **[Brand-rule]** (audit F11).
 - Floor for any text colour: `--neutral-700` `#3A3A3A` (11.4:1) — **only** on the mono 11px uppercase eyebrow (§11.2).
 - `--neutral-500` `#8E8E8E` as text = 3.28:1 on white, 2.93:1 on `--bg` → fails WCAG AA → **[Critical]**. `--neutral-600` `#5A5A5A` (6.9:1) as text → passes AA but reads faded, not calm → **[Brand-rule]**.
 - Not text, therefore exempt: chart axis ticks (§10.3, mono 10–11px, `--neutral-500`); the "—" zero glyph in an empty pipeline cell (`--neutral-400`); a whole disabled control at `opacity-50`.
@@ -172,7 +174,8 @@ Two surface modes; switched via `data-surface` attribute at page root (or sub-re
 | `--surface-card` | `#FFFFFF` | `#FAF9F5` |
 | `--surface-rule` | `#E3E3E3` | `#D9D5C8` |
 | `--surface-ink` | `#191919` | `#1F1F1E` |
-| `--surface-mute` | `#8E8E8E` | `#6F6B62` |
+| `--surface-mute` | `var(--ink)` (v1.5) | `#6F6B62` |
+| `--surface-placeholder` | `#6B6B6B` (v1.7, hint text only) | — |
 | `--surface-max-width` | 1440px | 768px |
 | `--surface-section-gap` | 32px | 64px |
 | `--font-display` | Urbanist | Source Serif 4 |
@@ -217,7 +220,8 @@ Audit against these in every layer. Severity in `[brackets]`.
 - [Brand-rule] **Off-scale radius** — `rounded-[18px]`, `border-radius: 11px`.
 - [Brand-rule] **Inline shadow** — `boxShadow: "0 4px 12px rgba(0,0,0,0.06)"` instead of `shadow-md` / `var(--shadow-md)`.
 - [Brand-rule] **Custom transition duration** — `duration-[270ms]`, `transition-[280ms]`.
-- [Critical] **Grey text** — any text node lighter than `--neutral-700`: `text-neutral-500` / `-400` / `-300`, `text-gray-*` / `text-zinc-*` / `text-slate-*`, `text-muted-foreground` when `--muted-foreground` resolves to a grey, `color: var(--neutral-500)`, `text-ink/60` / `opacity-*` on text. `text-neutral-600` as text is [Brand-rule]. `text-neutral-700` is allowed on the 11px eyebrow only. (§2 Text colour, v1.5.)
+- [Critical] **Grey text** — any text node lighter than `--neutral-700`: `text-neutral-500` / `-400` / `-300`, `text-gray-*` / `text-zinc-*` / `text-slate-*`, `text-muted-foreground` when `--muted-foreground` resolves to a grey, `color: var(--neutral-500)`, `text-ink/60` / `opacity-*` on text. `text-neutral-600` as text is [Brand-rule]. `text-neutral-700` is allowed on the 11px eyebrow only. Not grey text: `--surface-placeholder` on placeholders and EmptyState copy (§2 Hint text, v1.7).
+- [Brand-rule] **Hint text outside its two places** — `text-placeholder` / `var(--surface-placeholder)` on anything but an input / textarea placeholder or the EmptyState title + message (e.g. a list secondary line, an "Add email" CTA, a fallback name). (§2 Hint text, v1.7.)
 
 ### Primitives layer
 - [Critical] **Missing focus ring** on interactive primitive — no `:focus-visible` with `--shadow-focus`.

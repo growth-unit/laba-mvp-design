@@ -178,6 +178,11 @@ When the canonical book bumps (e.g. new §-section added, new token introduced),
 
 ## Changelog
 
+### v1.3.0 — 2026-12-21 · Brand Book v1.7 "Hint text + violet accent"
+
+- **Brand Book v1.7 (minor bump per §12.1 — a new token and a new tenant accent).** (a) New token `--surface-placeholder` (`#6B6B6B`, dark `#8C8C8C`, AA on white / `--bg` / `--surface`) and the one exception to §2 *Text is ink*: input / textarea placeholders (§8.2) and the EmptyState title + message (§9.2) are hint text. Fixes the v1.5 contradiction in §8.2 (doctrine: placeholder "MUST be visibly secondary"; state table: ink). (b) New tenant accent `violet` (`#BAA6F2`, periwinkle) for Partner Search; ink-on-accent 8.2:1. Both were product decisions already live in Scoutius (#257; #119 / #127) and are now canonical.
+- **Lockstep:** quickref §1 accent table, §2 hint-text rule, §7 surface table (also corrects the stale `--surface-mute` row → `var(--ink)`), §10 checklist; recipe R1.8 sends placeholders and EmptyState copy to the hint token instead of ink; audit rule F10 gains the exception, new **F11 — hint text outside its two places** (Brand-rule); `/laba-design-system` severity ladder; all `brand-book-version` frontmatter → 1.7. `tokens.css` v0.6. Bundle re-zipped into `brand-book-v1.0.zip` (legacy file name) — re-download + re-extract to refresh `$LABA_BRAND_BOOK_DIR`.
+
 ### v1.2.0 — 2026-12-21 · Brand Book v1.6 "Control tiers"
 
 - **Brand Book v1.6 (minor bump per §12.1 — a primitive size value changes).** New §8.0 *Control tiers*: every interactive control is **compact** (32px, 14px / 500 — toolbars, filters, sort, status menus, card-header actions, bulk bars, chips), **regular** (36px, 16px / 500 — the one page action, forms, dialogs, every input) or **hero** (44px — one per surface). **A menu, select list or popover inherits its trigger's tier** and is never louder than it. One tier per bar; no bold control labels (the active state reads by its fill); content outranks its controls; inputs always regular. §8.1 `sm` 28 → 32px with label sizes per size; §8.4 pill-rail tabs and §9.3 filter pills move to the compact tier (filter pill 13px → 14px, back on the type scale).

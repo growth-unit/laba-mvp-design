@@ -13,7 +13,7 @@ description: >
   does the same audit read-only — use this one when the goal is to fix.
 allowed-tools: Read Write Edit Glob Grep Bash AskUserQuestion
 metadata:
-  brand-book-version: "1.6"
+  brand-book-version: "1.7"
 ---
 
 # laba-brand-restyle — Apply the LABA Brand Book to an MVP frontend
@@ -169,7 +169,7 @@ laba-brand-restyle: Layer 1 — Foundations
 - layout.tsx: font imports swapped to Urbanist + JetBrains Mono.
 - dialog.tsx, sheet.tsx: radius 18 → 16.
 
-Brand Book v1.6 · §1 Color, §2 Typography, §4 Radii & shadows
+Brand Book v1.7 · §1 Color, §2 Typography, §4 Radii & shadows
 ```
 
 Then announce: "Layer N committed as $sha. Moving to Layer N+1."

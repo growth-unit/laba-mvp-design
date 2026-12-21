@@ -1,6 +1,6 @@
 ---
 title: "Audit rules — file globs, grep patterns, citations"
-brand-book-version: "1.6"
+brand-book-version: "1.7"
 synced: 2026-12-21
 lockstep-with: "../../laba-brand-restyle/references/brand-book-quickref.md"
 ---
@@ -40,7 +40,8 @@ When auditing a single file, infer its scope from the path. When auditing a whol
 | F7 | Custom transition duration | Brand-rule | `code` | `duration-\[\d+ms\]\|transition:\s*[a-z-]+\s+\d+ms` | §6 Motion · "120 / 200 / 320 ms only" | none |
 | F8 | Heading ≥ 60px in product screen | Polish | `code` | `text-6xl\|font-size:\s*60px` | §2 Typography · "max-6xl reserved for marketing hero" | landing/marketing routes only |
 | F9 | Body text < 16px | Polish | `code` | `text-xs\|text-sm\b.*\b(p\|main\|article)\b` (manual review) | §2 Typography · "never shrink body for density" | labels, eyebrows, captions OK |
-| F10 | Grey text | Critical (`neutral-500` or lighter) / Brand-rule (`neutral-600`) | `code`, `tokens` | `text-(neutral\|gray\|zinc\|slate\|stone)-(300\|400\|500\|600)\|text-(ink\|black)/\d+\|color:\s*var\(--neutral-(300\|400\|500\|600)\)\|--muted-foreground:\s*#\|--surface-mute:\s*var\(--neutral` | §2 Text colour · "Text is ink. Hierarchy is built from type-scale steps and weight — never from lightening the colour." | chart axis ticks in `charts` scope; `--neutral-400` on the "—" zero glyph; `disabled:opacity-50` on a whole control; `text-neutral-700` on the 11px eyebrow only. **Always check `--muted-foreground` in `globals.css` first** — if it resolves to a grey, report ONE token violation and list the `text-muted-foreground` call sites as its consequence, not as N separate hits |
+| F10 | Grey text | Critical (`neutral-500` or lighter) / Brand-rule (`neutral-600`) | `code`, `tokens` | `text-(neutral\|gray\|zinc\|slate\|stone)-(300\|400\|500\|600)\|text-(ink\|black)/\d+\|color:\s*var\(--neutral-(300\|400\|500\|600)\)\|--muted-foreground:\s*#\|--surface-mute:\s*var\(--neutral` | §2 Text colour · "Text is ink. Hierarchy is built from type-scale steps and weight — never from lightening the colour." | chart axis ticks in `charts` scope; `--neutral-400` on the "—" zero glyph; `disabled:opacity-50` on a whole control; `text-neutral-700` on the 11px eyebrow only; `--surface-placeholder` / `text-placeholder` on input placeholders and the EmptyState title + message (§2 Hint text, v1.7 — check placement with F11). **Always check `--muted-foreground` in `globals.css` first** — if it resolves to a grey, report ONE token violation and list the `text-muted-foreground` call sites as its consequence, not as N separate hits |
+| F11 | Hint text outside its two places | Brand-rule | `code` | `text-placeholder\|var\(--(surface-)?placeholder\)` outside `placeholder:` variants, input / textarea primitives and the EmptyState component — then read each hit | §2 Text colour · "Hint text — exactly two places: input and textarea placeholders and the EmptyState title and message. Everything else stays ink." | a product's own empty-list / empty-search line that does the EmptyState job inline counts as EmptyState copy |
 
 ## Rule table — Primitives layer (buttons, inputs, dialogs, badges, tabs, tooltips)
 

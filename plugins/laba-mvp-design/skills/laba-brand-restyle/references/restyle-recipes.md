@@ -1,6 +1,6 @@
 ---
 title: "Restyle recipes — wrong → right code transformations"
-brand-book-version: "1.6"
+brand-book-version: "1.7"
 ---
 
 # Restyle recipes
@@ -176,11 +176,11 @@ Apply variables to the `<html>` element via `className={`${urbanist.variable} ${
 <p className="text-sm text-ink">33 courses in your scope</p>            {/* size unchanged — Small already reads as secondary */}
 <span className="text-sm text-ink">Laba · Ukraine</span>
 <span className="text-xs text-ink">Applied</span>                       {/* same class as under a filled cell */}
-<Input placeholder="Search courses…" className="placeholder:text-ink" />
+<Input placeholder="Search courses…" className="placeholder:text-placeholder" />  {/* hint text — §2, v1.7 */}
 <p className="text-base text-ink">…</p>
 ```
 
-**Notes:** Order of operations matters — (1) `globals.css`: `--muted-foreground` → `var(--ink)` in both the light and the dark block; (2) then grep the residue: `text-(neutral|gray|zinc|slate|stone)-(300|400|500|600)`, `text-(ink|black)/\d+`, `color:\s*var\(--neutral-(300|400|500|600)\)`. Never change the size or weight while fixing the colour — the grey was doing nothing except hurting contrast (`#8E8E8E` on white = 3.28:1, fails AA). Leave alone: chart axis ticks (`--neutral-500`, §10.3), the "—" zero glyph in an empty pipeline cell (`--neutral-400`), `disabled:opacity-50` on a whole control, and `--neutral-700` on the 11px mono eyebrow. If after the token fix a component *needs* a lighter text tone, that is a Brand Book amendment request (RC.1), not a local override.
+**Notes:** Order of operations matters — (1) `globals.css`: `--muted-foreground` → `var(--ink)` in both the light and the dark block; (2) then grep the residue: `text-(neutral|gray|zinc|slate|stone)-(300|400|500|600)`, `text-(ink|black)/\d+`, `color:\s*var\(--neutral-(300|400|500|600)\)`. Never change the size or weight while fixing the colour — the grey was doing nothing except hurting contrast (`#8E8E8E` on white = 3.28:1, fails AA). Placeholders and EmptyState copy go to the hint-text token, not to ink: add `--placeholder: var(--surface-placeholder)` (`#6B6B6B`, dark `#8C8C8C`) to `globals.css`, expose it as `--color-placeholder`, then `placeholder:text-placeholder` on inputs and `text-placeholder` on the EmptyState title + message (§2 Hint text, v1.7). Leave alone: chart axis ticks (`--neutral-500`, §10.3), the "—" zero glyph in an empty pipeline cell (`--neutral-400`), `disabled:opacity-50` on a whole control, and `--neutral-700` on the 11px mono eyebrow. If after the token fix a component *needs* a lighter text tone, that is a Brand Book amendment request (RC.1), not a local override.
 
 ---
 
