@@ -1,8 +1,9 @@
 ---
 name: laba-design-system
 description: >
-  Read-only audit of LABA Brand Book v1.5 compliance on existing code, diffs, or
-  PRs — flags inline hex, grey text (the v1.5 "Text is ink" rule), magic spacing, off-scale radii, italic Urbanist, mixed
+  Read-only audit of LABA Brand Book v1.6 compliance on existing code, diffs, or
+  PRs — flags inline hex, grey text (the v1.5 "Text is ink" rule), off-tier controls and menus louder than
+  their trigger (the v1.6 control tiers), magic spacing, off-scale radii, italic Urbanist, mixed
   icon families, missing focus rings, undocumented tokens, and accent 1%-rule
   violations, with severity ([Critical] / [Brand-rule] / [Polish]) and verbatim
   Brand Book citations. Also documents existing LABA components against a strict
@@ -15,7 +16,7 @@ description: >
   "document this component", "/laba-design-system".
 allowed-tools: Read Glob Grep Bash
 metadata:
-  brand-book-version: "1.5"
+  brand-book-version: "1.6"
 ---
 
 # laba-design-system — read-only watchdog
@@ -29,7 +30,7 @@ This is the sibling skill to `laba-brand-restyle`. The two share the same rule s
 ## 1 · What this skill does (and doesn't)
 
 **Does:**
-- **Mode A — Audit** any code (single file, diff, PR, or whole repo) against the LABA Brand Book v1.5 and return a structured report with severity + citations.
+- **Mode A — Audit** any code (single file, diff, PR, or whole repo) against the LABA Brand Book v1.6 and return a structured report with severity + citations.
 - **Mode B — Document** an existing LABA component against the canonical doc template, citing the relevant Brand Book sections.
 
 **Does NOT:**
@@ -55,7 +56,7 @@ The rule set lives in two layers:
 3. **Canonical Brand Book HTML** — **OPTIONAL**, for borderline cases not covered above:
    `$LABA_BRAND_BOOK_DIR/LABA Brand Book.html` — read sparingly, only when the user asks a question that quickref + audit-rules don't answer. `$LABA_BRAND_BOOK_DIR` is an environment variable the user sets after extracting `brand-book-v1.0.zip` (see plugin README). If unset, fall back to quickref-only and surface a one-line note about how to enable canonical lookup.
 
-The frontmatter `brand-book-version: "1.5"` MUST match the version on the canonical book cover. If `$LABA_BRAND_BOOK_DIR` is set and the versions diverge, refuse with: "Brand Book quickref is out of lockstep with canonical v1.X — please re-sync the quickref before running this audit." If `$LABA_BRAND_BOOK_DIR` is unset, skip the version check and proceed with the bundled quickref.
+The frontmatter `brand-book-version: "1.6"` MUST match the version on the canonical book cover. If `$LABA_BRAND_BOOK_DIR` is set and the versions diverge, refuse with: "Brand Book quickref is out of lockstep with canonical v1.X — please re-sync the quickref before running this audit." If `$LABA_BRAND_BOOK_DIR` is unset, skip the version check and proceed with the bundled quickref.
 
 ---
 
@@ -140,7 +141,7 @@ If a section can't be answered from the code alone (e.g. "Why does this exist?" 
 ```markdown
 # LABA brand audit — [target name]
 
-**Brand Book version:** v1.5
+**Brand Book version:** v1.6
 **Scope:** [files / diff / repo]
 **Summary:** N violations across M files — X critical, Y brand-rule, Z polish.
 
@@ -180,8 +181,8 @@ See `references/component-doc-template.md` for the exact structure. Every sectio
 | Severity | When to assign | Brand Book examples |
 |---|---|---|
 | **Critical** | Breaks the contract in a way that ships visible damage: wrong typeface, inline hex outside tokens, grey text (`neutral-500` or lighter as a text colour, incl. `--muted-foreground` resolving to a grey — §2 Text colour), italic Urbanist, two accent moments on one screen, mixed icon families, missing focus ring on interactive primitive, component-level tenant-accent branching, Unicode glyph used as UI icon, new token added without Brand Book amendment. | §1, §2, §9, §11.5 |
-| **Brand-rule** | Violates an explicit rule but the visual damage is subtle: `neutral-600` as text, magic spacing, off-scale radius, inline shadow, custom transition duration, status badge using full-saturation fill, duplicate components, chart animation on initial render, vertical chart grid line. | §3, §4, §5, §8, §10 |
-| **Polish** | Minor drift or uncodified concern: off-scale icon size, body text < 16, donut without center number, heading 60 inside a product screen, naming inconsistency. | §10, §11.5 |
+| **Brand-rule** | Violates an explicit rule but the visual damage is subtle: `neutral-600` as text, magic spacing, off-scale radius, inline shadow, custom transition duration, status badge using full-saturation fill, off-tier control or a popup louder than its trigger (§8.0), duplicate components, chart animation on initial render, vertical chart grid line. | §3, §4, §5, §8, §10 |
+| **Polish** | Minor drift or uncodified concern: off-scale icon size, body text < 16 (control labels exempt — §8.0), bold control label, donut without center number, heading 60 inside a product screen, naming inconsistency. | §10, §11.5 |
 
 This ladder mirrors `brand-book-quickref.md` § Severity → action mapping. Keep them in sync.
 
